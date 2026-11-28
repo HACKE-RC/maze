@@ -11,8 +11,8 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	mazecrypto "maze/internal/crypto"
-	"maze/internal/vault"
+	mazecrypto "github.com/HACKE-RC/maze/internal/crypto"
+	"github.com/HACKE-RC/maze/internal/vault"
 )
 
 const (

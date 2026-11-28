@@ -10,8 +10,8 @@ import (
 	"charm.land/bubbles/v2/key"
 	tea "charm.land/bubbletea/v2"
 
-	"maze/internal/mail"
-	"maze/internal/vault"
+	"github.com/HACKE-RC/maze/internal/mail"
+	"github.com/HACKE-RC/maze/internal/vault"
 )
 
 // Fields of the account edit form (name, credentials, and servers). Agent permissions live on

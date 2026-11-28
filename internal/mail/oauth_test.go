@@ -12,8 +12,8 @@ import (
 	"testing"
 	"time"
 
-	mazecrypto "maze/internal/crypto"
-	"maze/internal/vault"
+	mazecrypto "github.com/HACKE-RC/maze/internal/crypto"
+	"github.com/HACKE-RC/maze/internal/vault"
 )
 
 // fakeMicrosoft stands in for the identity platform: the device code is approved on the second

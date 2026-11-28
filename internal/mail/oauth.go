@@ -14,8 +14,8 @@ import (
 	"sync"
 	"time"
 
-	"maze/internal/security"
-	"maze/internal/vault"
+	"github.com/HACKE-RC/maze/internal/security"
+	"github.com/HACKE-RC/maze/internal/vault"
 )
 
 // Microsoft mailboxes (Outlook.com and Microsoft 365): signing in with the OAuth2 device code

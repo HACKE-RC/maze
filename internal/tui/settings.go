@@ -9,8 +9,8 @@ import (
 	"charm.land/bubbles/v2/key"
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
-	mazecrypto "maze/internal/crypto"
-	"maze/internal/vault"
+	mazecrypto "github.com/HACKE-RC/maze/internal/crypto"
+	"github.com/HACKE-RC/maze/internal/vault"
 )
 
 type settingID int

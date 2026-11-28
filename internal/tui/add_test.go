@@ -4,7 +4,7 @@ import (
 	"slices"
 	"testing"
 
-	"maze/internal/vault"
+	"github.com/HACKE-RC/maze/internal/vault"
 )
 
 func formFor(t *testing.T, providerID string) *addModel {

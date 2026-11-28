@@ -14,7 +14,7 @@ import (
 	"github.com/emersion/go-sasl"
 	"github.com/emersion/go-smtp"
 
-	"maze/internal/vault"
+	"github.com/HACKE-RC/maze/internal/vault"
 )
 
 const (

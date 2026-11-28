@@ -5,7 +5,7 @@ import (
 	"sort"
 	"sync"
 
-	"maze/internal/vault"
+	"github.com/HACKE-RC/maze/internal/vault"
 )
 
 // SearchAcrossAccounts fans out SearchMessages across accounts concurrently, returning merged results sorted newest-first

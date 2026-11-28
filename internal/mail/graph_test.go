@@ -14,8 +14,8 @@ import (
 	"testing"
 	"time"
 
-	mazecrypto "maze/internal/crypto"
-	"maze/internal/vault"
+	mazecrypto "github.com/HACKE-RC/maze/internal/crypto"
+	"github.com/HACKE-RC/maze/internal/vault"
 )
 
 // fakeGraph stands in for Microsoft Graph: it accepts a message sent with the token "at2" and

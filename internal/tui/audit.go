@@ -7,8 +7,8 @@ import (
 	"charm.land/bubbles/v2/key"
 	tea "charm.land/bubbletea/v2"
 
-	"maze/internal/security"
-	"maze/internal/vault"
+	"github.com/HACKE-RC/maze/internal/security"
+	"github.com/HACKE-RC/maze/internal/vault"
 )
 
 const auditViewLimit = 50

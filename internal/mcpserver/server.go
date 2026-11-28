@@ -11,9 +11,9 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"maze/internal/mail"
-	"maze/internal/security"
-	"maze/internal/vault"
+	"github.com/HACKE-RC/maze/internal/mail"
+	"github.com/HACKE-RC/maze/internal/security"
+	"github.com/HACKE-RC/maze/internal/vault"
 )
 
 const (

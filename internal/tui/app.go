@@ -11,7 +11,7 @@ import (
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
 
-	"maze/internal/vault"
+	"github.com/HACKE-RC/maze/internal/vault"
 )
 
 type screen int

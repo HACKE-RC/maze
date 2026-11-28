@@ -8,7 +8,7 @@ import (
 	"sync"
 	"time"
 
-	"maze/internal/vault"
+	"github.com/HACKE-RC/maze/internal/vault"
 )
 
 // Action classifies an MCP tool operation for policy evaluation.

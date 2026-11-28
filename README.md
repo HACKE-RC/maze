@@ -4,9 +4,15 @@ An MCP server and terminal UI for your own email accounts.
 
 `maze` connects Gmail, Outlook / Microsoft 365, iCloud, Fastmail, Yahoo, Proton Mail Bridge, and custom IMAP/SMTP mailboxes to AI agents directly from your machine. Passwords and tokens stay in one local encrypted file (`~/.config/maze/vault.enc`, Argon2id + AES-256-GCM), and nothing is cached to disk or routed through a third-party service.
 
-## Build
+## Install
 
 Requires Go 1.27+.
+
+```bash
+go install github.com/HACKE-RC/maze/cmd/maze@latest
+```
+
+Or build from source:
 
 ```bash
 git clone https://github.com/HACKE-RC/maze.git

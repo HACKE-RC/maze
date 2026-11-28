@@ -21,11 +21,11 @@ import (
 
 	"golang.org/x/term"
 
-	mazecrypto "maze/internal/crypto"
-	"maze/internal/mcpserver"
-	"maze/internal/security"
-	"maze/internal/tui"
-	"maze/internal/vault"
+	mazecrypto "github.com/HACKE-RC/maze/internal/crypto"
+	"github.com/HACKE-RC/maze/internal/mcpserver"
+	"github.com/HACKE-RC/maze/internal/security"
+	"github.com/HACKE-RC/maze/internal/tui"
+	"github.com/HACKE-RC/maze/internal/vault"
 )
 
 const usage = `maze: your mail accounts, encrypted on this machine, served to MCP agents.

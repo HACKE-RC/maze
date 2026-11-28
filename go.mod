@@ -1,4 +1,4 @@
-module maze
+module github.com/HACKE-RC/maze
 
 go 1.27.4
 

@@ -8,7 +8,7 @@ import (
 	"slices"
 	"strings"
 
-	"maze/internal/vault"
+	"github.com/HACKE-RC/maze/internal/vault"
 )
 
 // SendEmail sends a new email, over TLS SMTP or for a Microsoft mailbox through Microsoft

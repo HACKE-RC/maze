@@ -11,8 +11,8 @@ import (
 	"github.com/emersion/go-imap/v2"
 	"github.com/emersion/go-imap/v2/imapclient"
 
-	"maze/internal/security"
-	"maze/internal/vault"
+	"github.com/HACKE-RC/maze/internal/security"
+	"github.com/HACKE-RC/maze/internal/vault"
 )
 
 // ListFolders returns all IMAP mailboxes for acc.

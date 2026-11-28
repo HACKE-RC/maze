@@ -14,8 +14,8 @@ import (
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
 
-	"maze/internal/mail"
-	"maze/internal/vault"
+	"github.com/HACKE-RC/maze/internal/mail"
+	"github.com/HACKE-RC/maze/internal/vault"
 )
 
 // Credential fields of the connect screen. The login name and servers are asked only for

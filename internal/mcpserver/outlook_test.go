@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"maze/internal/vault"
+	"github.com/HACKE-RC/maze/internal/vault"
 )
 
 // imapNotConnected is how many of the next XOAUTH2 sign-ins the test IMAP server refuses the

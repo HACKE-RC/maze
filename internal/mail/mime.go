@@ -17,7 +17,7 @@ import (
 	_ "github.com/emersion/go-message/charset"
 	gomail "github.com/emersion/go-message/mail"
 
-	"maze/internal/security"
+	"github.com/HACKE-RC/maze/internal/security"
 )
 
 type parsedMIME struct {

@@ -12,7 +12,7 @@ import (
 	"syscall"
 	"time"
 
-	"maze/internal/crypto"
+	"github.com/HACKE-RC/maze/internal/crypto"
 )
 
 const currentSchemaVersion = 1

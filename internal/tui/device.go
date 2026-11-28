@@ -8,8 +8,8 @@ import (
 	"charm.land/bubbles/v2/key"
 	tea "charm.land/bubbletea/v2"
 
-	"maze/internal/mail"
-	"maze/internal/vault"
+	"github.com/HACKE-RC/maze/internal/mail"
+	"github.com/HACKE-RC/maze/internal/vault"
 )
 
 // deviceModel is a Microsoft sign-in under way: the user types a code into a Microsoft page

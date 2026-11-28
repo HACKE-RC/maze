@@ -30,11 +30,11 @@ import (
 	"github.com/emersion/go-smtp"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	mazecrypto "maze/internal/crypto"
-	"maze/internal/mail"
-	"maze/internal/mcpserver"
-	"maze/internal/security"
-	"maze/internal/vault"
+	mazecrypto "github.com/HACKE-RC/maze/internal/crypto"
+	"github.com/HACKE-RC/maze/internal/mail"
+	"github.com/HACKE-RC/maze/internal/mcpserver"
+	"github.com/HACKE-RC/maze/internal/security"
+	"github.com/HACKE-RC/maze/internal/vault"
 )
 
 const (

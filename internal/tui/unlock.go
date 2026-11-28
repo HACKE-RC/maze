@@ -7,8 +7,8 @@ import (
 	"charm.land/bubbles/v2/key"
 	tea "charm.land/bubbletea/v2"
 
-	mazecrypto "maze/internal/crypto"
-	"maze/internal/vault"
+	mazecrypto "github.com/HACKE-RC/maze/internal/crypto"
+	"github.com/HACKE-RC/maze/internal/vault"
 )
 
 // unlockModel asks for the passphrase of an existing vault, or sets one for a new vault.
