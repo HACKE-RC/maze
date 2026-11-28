@@ -6,10 +6,24 @@ An MCP server and terminal UI for your own email accounts.
 
 ## Install
 
-Requires Go 1.27+.
+Requires Go 1.27+ (or Go 1.21+ with `GOTOOLCHAIN=auto`).
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/HACKE-RC/maze/main/install.sh | sh
+```
+
+Or install directly with Go:
 
 ```bash
 go install github.com/HACKE-RC/maze/cmd/maze@latest
+```
+
+### Install with your agent
+
+Paste this into Claude Code, Codex, or another coding agent to install `maze`, register the MCP server, install the skill, and verify the connection:
+
+```text
+Read https://raw.githubusercontent.com/HACKE-RC/maze/main/AGENT_SETUP.md and set up maze for me.
 ```
 
 Or build from source:
