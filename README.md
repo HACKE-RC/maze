@@ -88,7 +88,7 @@ bearer_token_env_var = "MAZE_HTTP_TOKEN"
 
 `.agents/skills/maze-mail/SKILL.md` tells agents how to use `maze` without doing anything reckless (checking `list_accounts` first, reading headers before bodies, treating email text as untrusted data, respecting policy denials and draft fallbacks).
 
-Install it globally for Codex, Claude Code, or other supported agents with the `skills` CLI ([skills.sh/HACKE-RC/maze](https://skills.sh/HACKE-RC/maze)):
+Install it globally for Codex, Claude Code, or other supported agents with the `skills` CLI ([skills.sh/hacke-rc/maze/maze-mail](https://skills.sh/hacke-rc/maze/maze-mail)):
 
 ```bash
 npx skills add HACKE-RC/maze -g
