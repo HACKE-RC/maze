@@ -109,7 +109,7 @@ func (a *App) applySetting(which settingID) tea.Cmd {
 		})
 
 	case setCopyStdio:
-		cmd := stdioCommand()
+		cmd := stdioCommand("claude")
 		a.status, a.statusErr = "Copied: "+cmd+" (if nothing arrives, select the line below instead).", false
 		return tea.SetClipboard(cmd)
 
@@ -273,7 +273,8 @@ func (a *App) viewSettings(width int) page {
 	kv := func(k, v string) string { return "  " + labelStyle.Render(pad(k, 10)) + fit(v, width-12) + "\n" }
 
 	b.WriteString("\n" + headingStyle.Render("Connect an agent") + "\n")
-	b.WriteString(kv("stdio", stdioCommand()))
+	b.WriteString(kv("claude", stdioCommand("claude")))
+	b.WriteString(kv("codex", stdioCommand("codex")))
 	b.WriteString(kv("HTTP", "maze serve --http  →  http://"+a.snap.HTTP.DefaultListen+"/mcp"))
 	b.WriteString(kv("", "header Authorization: Bearer "+token))
 	b.WriteString(kv("unlock", unlock))
@@ -284,12 +285,12 @@ func (a *App) viewSettings(width int) page {
 	return page{title: "settings", body: b.String(), focus: s.cursor, hints: bindings{keys.Up, keys.Select, keys.Back}}
 }
 
-func stdioCommand() string {
+func stdioCommand(client string) string {
 	exe, err := os.Executable()
 	if err != nil {
 		exe = "maze"
 	}
-	return "claude mcp add maze -- " + exe + " serve"
+	return client + " mcp add maze -- " + exe + " serve"
 }
 
 func fileExists(path string) bool {

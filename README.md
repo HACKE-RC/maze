@@ -63,10 +63,14 @@ Unlock precedence for `maze serve`:
 **stdio (recommended)** — No listening ports; the client manages the server lifecycle:
 
 ```bash
+# Claude Code
 claude mcp add maze -- ~/.local/bin/maze serve
+
+# OpenAI Codex CLI
+codex mcp add maze -- ~/.local/bin/maze serve
 ```
 
-Or add directly to an MCP client config:
+Or configure manually:
 
 ```json
 {
@@ -79,13 +83,42 @@ Or add directly to an MCP client config:
 }
 ```
 
+```toml
+# ~/.codex/config.toml
+[mcp_servers.maze]
+command = "/home/<user>/.local/bin/maze"
+args = ["serve"]
+```
+
 **Streamable HTTP** — Loopback-only (`127.0.0.1:8787/mcp`) with a per-vault bearer token:
 
 ```bash
 maze serve --http
 ```
 
-The startup output prints the endpoint URL, `Authorization: Bearer` header, and ready-to-use client command.
+The startup output prints the endpoint URL, `Authorization: Bearer` header, and ready-to-use `claude mcp add` command. For Codex (`~/.codex/config.toml`), set `MAZE_HTTP_TOKEN` in your environment and add:
+
+```toml
+[mcp_servers.maze]
+url = "http://127.0.0.1:8787/mcp"
+bearer_token_env_var = "MAZE_HTTP_TOKEN"
+```
+
+## Agent Skill
+
+A reusable [Agent Skill](.agents/skills/maze-mail/SKILL.md) (`maze-mail`) is included to guide Codex and Claude Code on safe triage, untrusted email framing, draft fallback, and policy errors.
+
+- **Repository-scoped (Codex):** discovered automatically from `.agents/skills/maze-mail/` inside this repo.
+- **Global install (Codex):**
+  ```bash
+  mkdir -p ~/.agents/skills
+  ln -s "$(pwd)/.agents/skills/maze-mail" ~/.agents/skills/maze-mail
+  ```
+- **Global install (Claude Code):**
+  ```bash
+  mkdir -p ~/.claude/skills
+  ln -s "$(pwd)/.agents/skills/maze-mail" ~/.claude/skills/maze-mail
+  ```
 
 ## Permissions
 

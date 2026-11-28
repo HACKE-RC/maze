@@ -227,7 +227,8 @@ func runServe(args []string) error {
 		exe = "maze"
 	}
 	fmt.Fprintf(out, "  stdio     agents start %s serve and talk MCP on its stdin and stdout\n", exe)
-	fmt.Fprintf(out, "  e.g.      claude mcp add maze -- %s serve\n", exe)
+	fmt.Fprintf(out, "  claude    claude mcp add maze -- %s serve\n", exe)
+	fmt.Fprintf(out, "  codex     codex mcp add maze -- %s serve\n", exe)
 	if stdinTTY {
 		fmt.Fprintln(out, "Started by hand, this only waits for an agent on stdin; ctrl+c stops. To run a server yourself, use maze serve --http.")
 	} else {
