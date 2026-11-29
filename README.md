@@ -1,6 +1,8 @@
 # maze
 <img width="200" alt="maze logo" src="docs/logo-tile.svg"/>
 
+[![CI](https://github.com/HACKE-RC/maze/actions/workflows/ci.yml/badge.svg)](https://github.com/HACKE-RC/maze/actions/workflows/ci.yml)
+
 A unified MCP server for every email provider. Connects Gmail, Outlook, iCloud, Fastmail, Yahoo, Proton Mail, and any IMAP/SMTP server to your AI agents. Runs on your machine, so nothing goes through a third party.
 
 To learn more, see [hacke-rc.github.io/maze](https://hacke-rc.github.io/maze/).
