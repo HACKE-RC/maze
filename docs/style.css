@@ -52,6 +52,9 @@ a:hover { color: var(--fg); }
   align-items: baseline;
   font-size: 15px;
 }
+.bar .name svg { vertical-align: -5px; margin-right: 8px; }
+.bar .name path { fill: none; stroke: var(--soft); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.bar .name circle { fill: var(--link); }
 .bar .name {
   font-family: "IBM Plex Mono", Menlo, monospace;
   font-weight: 500;
