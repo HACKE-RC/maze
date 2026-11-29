@@ -133,6 +133,42 @@ kbd {
 h1 .m, li > strong:first-child { color: var(--link); }
 .works b { font-weight: 400; color: var(--fg); }
 
+.clients {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 12px;
+}
+.clients button {
+  font: inherit;
+  font-size: 13.5px;
+  line-height: 1.2;
+  color: var(--soft);
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+.clients button:hover { color: var(--fg); border-color: var(--muted); }
+.clients button[aria-selected="true"] {
+  color: var(--link);
+  border-color: var(--link);
+  background: var(--pre-bg);
+  font-weight: 500;
+}
+.skill-toggle {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14.5px;
+  color: var(--fg);
+  margin: 0 0 14px;
+  cursor: pointer;
+}
+.skill-toggle input { accent-color: var(--link); margin: 0; transform: translateY(1px); }
+.skill-toggle .muted { color: var(--muted); }
+
 figure { margin: 22px 0 30px; }
 figure img {
   display: block;

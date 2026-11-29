@@ -63,44 +63,68 @@
 <pre class="wrap"><code>Read <span class="u">https://raw.githubusercontent.com/HACKE-RC/maze/main/AGENT_SETUP.md</span> and set up maze for me.</code></pre>
 
 <h2>Connect your agent</h2>
-<pre><code><span class="c"># Claude Code</span>
-<span class="p">$ </span><span class="k">claude</span> mcp add maze <span class="f">--</span> <span class="u">~/.local/bin/maze</span> serve
-
-<span class="c"># Codex</span>
-<span class="p">$ </span><span class="k">codex</span> mcp add maze <span class="f">--</span> <span class="u">~/.local/bin/maze</span> serve
-
-<span class="c"># Gemini CLI</span>
-<span class="p">$ </span><span class="k">gemini</span> mcp add <span class="f">-s</span> user maze <span class="u">~/.local/bin/maze</span> serve
-
-<span class="c"># GitHub Copilot CLI</span>
-<span class="p">$ </span><span class="k">copilot</span> mcp add maze <span class="f">--</span> <span class="u">~/.local/bin/maze</span> serve
-
-<span class="c"># OpenCode</span>
-<span class="p">$ </span><span class="k">opencode</span> mcp add maze <span class="f">--global</span> <span class="f">--</span> <span class="u">~/.local/bin/maze</span> serve
-
-<span class="c"># pi</span>
-<span class="p">$ </span><span class="k">pi</span> mcp add maze <span class="f">--</span> <span class="u">~/.local/bin/maze</span> serve
-
-<span class="c"># Amp</span>
-<span class="p">$ </span><span class="k">amp</span> mcp add maze <span class="f">--</span> <span class="u">~/.local/bin/maze</span> serve
-
-<span class="c"># Cline</span>
-<span class="p">$ </span><span class="k">cline</span> mcp add maze <span class="f">--yes</span> <span class="f">--</span> <span class="u">~/.local/bin/maze</span> serve
-
-<span class="c"># Kiro</span>
-<span class="p">$ </span><span class="k">kiro-cli</span> mcp add <span class="f">--name</span> maze <span class="f">--command</span> <span class="u">"$HOME/.local/bin/maze"</span> <span class="f">--args</span> serve <span class="f">--scope</span> global
-
-<span class="c"># Qwen Code</span>
-<span class="p">$ </span><span class="k">qwen</span> mcp add maze <span class="u">~/.local/bin/maze</span> serve
-
-<span class="c"># Devin CLI (Windsurf)</span>
-<span class="p">$ </span><span class="k">devin</span> mcp add <span class="f">-s</span> user maze <span class="f">--</span> <span class="u">~/.local/bin/maze</span> serve
-
-<span class="c"># VS Code</span>
-<span class="p">$ </span><span class="k">code</span> <span class="f">--add-mcp</span> "{\"name\":\"maze\",\"type\":\"stdio\",\"command\":\"$HOME/.local/bin/maze\",\"args\":[\"serve\"]}"</code></pre>
-<p>Runs locally over stdio by default, or as a self-hosted HTTP server with <code>maze serve --http</code>. Config snippets for Cursor, Claude Desktop and other clients are in the <a href="https://github.com/HACKE-RC/maze#connecting-an-agent">README</a>, along with a <a href="https://github.com/HACKE-RC/maze#running-as-a-background-service">background service guide</a>.</p>
-<p>Optional <a href="https://skills.sh/hacke-rc/maze/maze-mail">maze-mail</a> skill so agents check account permissions first and scan headers before opening full emails:</p>
-<pre><code><span class="p">$ </span><span class="k">npx</span> skills add HACKE-RC/maze <span class="f">-g</span></code></pre>
+<div class="clients" role="tablist" aria-label="MCP client">
+  <button type="button" role="tab" data-client="claude" aria-selected="true">Claude Code</button>
+  <button type="button" role="tab" data-client="codex" aria-selected="false">Codex</button>
+  <button type="button" role="tab" data-client="pi" aria-selected="false">pi</button>
+  <button type="button" role="tab" data-client="cursor" aria-selected="false">Cursor</button>
+  <button type="button" role="tab" data-client="vscode" aria-selected="false">VS Code</button>
+  <button type="button" role="tab" data-client="gemini" aria-selected="false">Gemini CLI</button>
+  <button type="button" role="tab" data-client="opencode" aria-selected="false">OpenCode</button>
+  <button type="button" role="tab" data-client="copilot" aria-selected="false">Copilot CLI</button>
+  <button type="button" role="tab" data-client="claude-desktop" aria-selected="false">Claude Desktop</button>
+  <button type="button" role="tab" data-client="amp" aria-selected="false">Amp</button>
+  <button type="button" role="tab" data-client="cline" aria-selected="false">Cline</button>
+  <button type="button" role="tab" data-client="kiro" aria-selected="false">Kiro</button>
+  <button type="button" role="tab" data-client="qwen" aria-selected="false">Qwen Code</button>
+  <button type="button" role="tab" data-client="devin" aria-selected="false">Devin</button>
+</div>
+<pre id="client-cmd"><code><span class="p">$ </span><span class="k">claude</span> mcp add maze <span class="f">--</span> <span class="u">~/.local/bin/maze</span> serve
+<span class="p">$ </span><span class="k">npx</span> skills add HACKE-RC/maze <span class="f">-g</span></code></pre>
+<pre id="skill-cmd" hidden><code><span class="p">$ </span><span class="k">npx</span> skills add HACKE-RC/maze <span class="f">-g</span></code></pre>
+<label class="skill-toggle"><input type="checkbox" id="with-skill" checked><span>Include the <a href="https://skills.sh/hacke-rc/maze/maze-mail">maze-mail</a> skill <span class="muted">(checks permissions first, scans headers before opening full emails)</span></span></label>
+<p>Runs locally over stdio by default, or self-hosted over HTTP with <code>maze serve --http</code>. More clients and a <a href="https://github.com/HACKE-RC/maze#running-as-a-background-service">background service guide</a> are in the <a href="https://github.com/HACKE-RC/maze#connecting-an-agent">README</a>.</p>
+<script>
+(() => {
+  const SKILL = '<span class="p">$ </span><span class="k">npx</span> skills add HACKE-RC/maze <span class="f">-g</span>';
+  const JSON_SNIPPET = (note) => `<span class="c">// ${note}</span>\n{\n  "mcpServers": {\n    "maze": {\n      "command": "/home/&lt;user&gt;/.local/bin/maze",\n      "args": ["serve"]\n    }\n  }\n}`;
+  const CLIENTS = {
+    claude:   { cli: '<span class="p">$ </span><span class="k">claude</span> mcp add maze <span class="f">--</span> <span class="u">~/.local/bin/maze</span> serve' },
+    codex:    { cli: '<span class="p">$ </span><span class="k">codex</span> mcp add maze <span class="f">--</span> <span class="u">~/.local/bin/maze</span> serve' },
+    pi:       { cli: '<span class="p">$ </span><span class="k">pi</span> mcp add maze <span class="f">--</span> <span class="u">~/.local/bin/maze</span> serve' },
+    cursor:   { json: JSON_SNIPPET('~/.cursor/mcp.json') },
+    vscode:   { cli: '<span class="p">$ </span><span class="k">code</span> <span class="f">--add-mcp</span> "{\\"name\\":\\"maze\\",\\"type\\":\\"stdio\\",\\"command\\":\\"$HOME/.local/bin/maze\\",\\"args\\":[\\"serve\\"]}"' },
+    gemini:   { cli: '<span class="p">$ </span><span class="k">gemini</span> mcp add <span class="f">-s</span> user maze <span class="u">~/.local/bin/maze</span> serve' },
+    opencode: { cli: '<span class="p">$ </span><span class="k">opencode</span> mcp add maze <span class="f">--global</span> <span class="f">--</span> <span class="u">~/.local/bin/maze</span> serve' },
+    copilot:  { cli: '<span class="p">$ </span><span class="k">copilot</span> mcp add maze <span class="f">--</span> <span class="u">~/.local/bin/maze</span> serve' },
+    'claude-desktop': { json: JSON_SNIPPET('Settings → Developer → Edit Config') },
+    amp:      { cli: '<span class="p">$ </span><span class="k">amp</span> mcp add maze <span class="f">--</span> <span class="u">~/.local/bin/maze</span> serve' },
+    cline:    { cli: '<span class="p">$ </span><span class="k">cline</span> mcp add maze <span class="f">--yes</span> <span class="f">--</span> <span class="u">~/.local/bin/maze</span> serve' },
+    kiro:     { cli: '<span class="p">$ </span><span class="k">kiro-cli</span> mcp add <span class="f">--name</span> maze <span class="f">--command</span> <span class="u">"$HOME/.local/bin/maze"</span> <span class="f">--args</span> serve <span class="f">--scope</span> global' },
+    qwen:     { cli: '<span class="p">$ </span><span class="k">qwen</span> mcp add maze <span class="u">~/.local/bin/maze</span> serve' },
+    devin:    { cli: '<span class="p">$ </span><span class="k">devin</span> mcp add <span class="f">-s</span> user maze <span class="f">--</span> <span class="u">~/.local/bin/maze</span> serve' },
+  };
+  let active = 'claude';
+  const cmdEl = document.querySelector('#client-cmd code');
+  const skillPre = document.getElementById('skill-cmd');
+  const skillBox = document.getElementById('with-skill');
+  const tabs = [...document.querySelectorAll('.clients button')];
+  function render() {
+    const c = CLIENTS[active];
+    const withSkill = skillBox.checked;
+    if (c.cli) {
+      cmdEl.innerHTML = withSkill ? c.cli + '\n' + SKILL : c.cli;
+      skillPre.hidden = true;
+    } else {
+      cmdEl.innerHTML = c.json;
+      skillPre.hidden = !withSkill;
+    }
+    tabs.forEach(b => b.setAttribute('aria-selected', String(b.dataset.client === active)));
+  }
+  tabs.forEach(b => b.addEventListener('click', () => { active = b.dataset.client; render(); }));
+  skillBox.addEventListener('change', render);
+})();
+</script>
 
 <footer>
   maze is open source on <a href="https://github.com/HACKE-RC/maze">GitHub</a>. Full setup details, Outlook notes and CLI reference are in the <a href="https://github.com/HACKE-RC/maze#readme">README</a>.
