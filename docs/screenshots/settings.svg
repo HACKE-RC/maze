@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 842 549" width="842" height="549" role="img" aria-label="maze — settings">
+  <defs>
+    <clipPath id="win"><rect width="842" height="549" rx="10"/></clipPath>
+  </defs>
+  <g clip-path="url(#win)">
+    <rect width="842" height="549" fill="#1e1e2e"/>
+    <rect width="842" height="36" fill="#181825"/>
+    <line x1="0" y1="36" x2="842" y2="36" stroke="#313244" stroke-width="1"/>
+    <circle cx="20" cy="18" r="5" fill="#f38ba8" opacity="0.8"/>
+    <circle cx="38" cy="18" r="5" fill="#f9e2af" opacity="0.8"/>
+    <circle cx="56" cy="18" r="5" fill="#a6e3a1" opacity="0.8"/>
+    <text x="76" y="22" font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="12" fill="#7f849c">maze — settings</text>
+    <rect x="32.8" y="113.0" width="776.8" height="21.0" rx="4" fill="#313244"/>
+    <g font-family="'JetBrains Mono', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="14">
+    <text y="65.2" xml:space="preserve"><tspan x="34.8" fill="#cba6f7" font-weight="700">maze</tspan><tspan x="68.4" fill="#7f849c">  settings</tspan></text>
+    <text y="86.2" xml:space="preserve"><tspan x="34.8" fill="#45475a">────────────────────────────────────────────────────────────────────────────────────────────</tspan></text>
+    <text y="128.2" xml:space="preserve"><tspan x="34.8" fill="#cba6f7" font-weight="700">› Key file            </tspan><tspan x="219.6" fill="#a6e3a1">on      </tspan><tspan x="286.8" fill="#7f849c">lets maze serve unlock by itself (vault.key, 0600)</tspan></text>
+    <text y="149.2" xml:space="preserve"><tspan x="18.0" fill="#cdd6f4">    Audit log           </tspan><tspan x="219.6" fill="#a6e3a1">on      </tspan><tspan x="286.8" fill="#7f849c">records every agent call</tspan></text>
+    <text y="170.2" xml:space="preserve"><tspan x="18.0" fill="#cdd6f4">    Copy agent command  </tspan><tspan x="219.6" fill="#7f849c">        copies the stdio command for Claude / MCP clients</tspan></text>
+    <text y="191.2" xml:space="preserve"><tspan x="18.0" fill="#cdd6f4">    HTTP token          </tspan><tspan x="219.6" fill="#7f849c">hidden  for agents that connect over HTTP</tspan></text>
+    <text y="212.2" xml:space="preserve"><tspan x="18.0" fill="#cdd6f4">    New HTTP token      </tspan><tspan x="219.6" fill="#7f849c">        the current one stops working</tspan></text>
+    <text y="233.2" xml:space="preserve"><tspan x="18.0" fill="#cdd6f4">    Change passphrase   </tspan><tspan x="219.6" fill="#7f849c">        re-encrypts the vault</tspan></text>
+    <text y="275.2" xml:space="preserve"><tspan x="34.8" fill="#cdd6f4" font-weight="700">Connect an agent</tspan></text>
+    <text y="296.2" xml:space="preserve"><tspan x="51.6" fill="#a6adc8">claude    </tspan><tspan x="135.6" fill="#cdd6f4">claude mcp add maze -- ~/.local/bin/maze serve</tspan></text>
+    <text y="317.2" xml:space="preserve"><tspan x="51.6" fill="#a6adc8">codex     </tspan><tspan x="135.6" fill="#cdd6f4">codex mcp add maze -- ~/.local/bin/maze serve</tspan></text>
+    <text y="338.2" xml:space="preserve"><tspan x="51.6" fill="#a6adc8">HTTP      </tspan><tspan x="135.6" fill="#cdd6f4">maze serve --http  →  http://127.0.0.1:8787/mcp</tspan></text>
+    <text y="359.2" xml:space="preserve"><tspan x="135.6" fill="#cdd6f4">header Authorization: Bearer ••••••••••••••••</tspan></text>
+    <text y="380.2" xml:space="preserve"><tspan x="51.6" fill="#a6adc8">unlock    </tspan><tspan x="135.6" fill="#cdd6f4">key file ~/.config/maze/vault.key</tspan></text>
+    <text y="422.2" xml:space="preserve"><tspan x="34.8" fill="#cdd6f4" font-weight="700">Files</tspan></text>
+    <text y="443.2" xml:space="preserve"><tspan x="51.6" fill="#a6adc8">vault     </tspan><tspan x="135.6" fill="#cdd6f4">~/.config/maze/vault.enc</tspan></text>
+    <text y="464.2" xml:space="preserve"><tspan x="51.6" fill="#a6adc8">audit     </tspan><tspan x="135.6" fill="#cdd6f4">~/.config/maze/audit.jsonl</tspan></text>
+    <text y="527.2" xml:space="preserve"><tspan x="34.8" fill="#b4befe">↑/↓</tspan><tspan x="68.4" fill="#7f849c">move</tspan><tspan x="102.0" fill="#585b70"> • </tspan><tspan x="127.2" fill="#b4befe">enter</tspan><tspan x="177.6" fill="#7f849c">select</tspan><tspan x="228.0" fill="#585b70"> • </tspan><tspan x="253.2" fill="#b4befe">esc</tspan><tspan x="286.8" fill="#7f849c">back</tspan></text>
+    </g>
+  </g>
+  <rect x="0.5" y="0.5" width="841" height="548" rx="10" fill="none" stroke="#313244" stroke-width="1"/>
+</svg>

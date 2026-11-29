@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>maze: one MCP server for all your email accounts</title>
+<meta name="description" content="maze connects Gmail, Outlook, iCloud, Fastmail, Yahoo, Proton and any IMAP mailbox to AI agents through one local MCP server, with per-account permissions and an audit log.">
+<meta property="og:title" content="maze">
+<meta property="og:description" content="One local MCP server for all your email accounts. Your passwords stay on your machine.">
+<meta property="og:image" content="screenshots/accounts.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --base: #1e1e2e;
+    --mantle: #181825;
+    --crust: #11111b;
+    --surface0: #313244;
+    --surface1: #45475a;
+    --overlay0: #6c7086;
+    --overlay1: #7f849c;
+    --subtext: #a6adc8;
+    --text: #cdd6f4;
+    --mauve: #cba6f7;
+    --green: #a6e3a1;
+    --yellow: #f9e2af;
+    --peach: #fab387;
+    --red: #f38ba8;
+    --blue: #89b4fa;
+    --mono: "JetBrains Mono", "DejaVu Sans Mono", ui-monospace, Menlo, monospace;
+    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { background: var(--crust); }
+
+  body {
+    margin: 0;
+    color: var(--text);
+    background: var(--crust);
+    font-family: var(--serif);
+    font-size: 19px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--blue); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  a:hover { color: var(--mauve); }
+
+  code, pre, .mono { font-family: var(--mono); }
+
+  code {
+    font-size: 0.82em;
+    background: var(--mantle);
+    border: 1px solid var(--surface0);
+    border-radius: 4px;
+    padding: 0.08em 0.35em;
+    color: var(--text);
+  }
+
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 28px; }
+  .prose { max-width: 680px; }
+
+  /* top bar */
+  header.top {
+    border-bottom: 1px solid var(--surface0);
+    background: var(--mantle);
+  }
+  header.top .wrap {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 20px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+    font-family: var(--mono);
+    font-size: 14px;
+  }
+  .wordmark { color: var(--mauve); font-weight: 700; text-decoration: none; font-size: 16px; }
+  .wordmark span { color: var(--overlay1); font-weight: 400; }
+  nav a { color: var(--subtext); text-decoration: none; margin-left: 20px; }
+  nav a:hover { color: var(--text); }
+
+  /* intro */
+  .intro { padding: 72px 0 40px; }
+  .intro h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 46px;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin: 0 0 20px;
+    max-width: 760px;
+  }
+  .intro p { margin: 0 0 16px; color: var(--subtext); }
+  .intro p strong { color: var(--text); font-weight: 600; }
+
+  .install {
+    margin: 32px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: stretch;
+  }
+  .cmd {
+    display: flex;
+    align-items: center;
+    background: var(--base);
+    border: 1px solid var(--surface0);
+    border-radius: 6px;
+    font-family: var(--mono);
+    font-size: 14px;
+    overflow: hidden;
+    max-width: 100%;
+  }
+  .cmd .line { padding: 11px 14px; white-space: nowrap; overflow-x: auto; }
+  .cmd .line::before { content: "$ "; color: var(--overlay0); }
+  .cmd .line.prompt { white-space: normal; }
+  .cmd .line.prompt::before { content: "› "; }
+  .cmd button {
+    border: 0;
+    border-left: 1px solid var(--surface0);
+    background: var(--mantle);
+    color: var(--subtext);
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 0 14px;
+    cursor: pointer;
+    align-self: stretch;
+  }
+  .cmd button:hover { color: var(--text); background: var(--surface0); }
+  .install .note { font-family: var(--mono); font-size: 13px; color: var(--overlay1); align-self: center; }
+
+  .shot { margin: 48px 0 32px; }
+  .shot img { display: block; width: 100%; height: auto; border-radius: 10px; }
+  .shot figcaption { font-family: var(--mono); font-size: 13px; color: var(--overlay1); margin-top: 10px; }
+
+  /* sections */
+  section.feature { padding: 64px 0; border-top: 1px solid var(--surface0); }
+  .label {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--overlay1);
+    margin: 0 0 10px;
+    letter-spacing: 0.02em;
+  }
+  h2 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 32px;
+    line-height: 1.25;
+    margin: 0 0 18px;
+  }
+  h3 {
+    font-family: var(--mono);
+    font-weight: 600;
+    font-size: 15px;
+    margin: 30px 0 8px;
+    color: var(--text);
+  }
+  p { margin: 0 0 16px; }
+  .muted { color: var(--subtext); }
+
+  ul.plain { padding-left: 0; list-style: none; margin: 0 0 16px; }
+  ul.plain li { padding-left: 22px; position: relative; margin-bottom: 8px; }
+  ul.plain li::before { content: "–"; position: absolute; left: 2px; color: var(--overlay0); }
+
+  .providers {
+    font-family: var(--mono);
+    font-size: 14px;
+    border-collapse: collapse;
+    width: 100%;
+    max-width: 680px;
+    margin: 8px 0 20px;
+  }
+  .providers td { padding: 9px 0; border-bottom: 1px solid var(--surface0); vertical-align: top; }
+  .providers td:first-child { color: var(--text); width: 46%; padding-right: 16px; }
+  .providers td:last-child { color: var(--subtext); }
+
+  .tiers { font-family: var(--mono); font-size: 14px; margin: 8px 0 20px; max-width: 680px; }
+  .tiers div { display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding: 7px 0; border-bottom: 1px solid var(--surface0); }
+  .tiers b { font-weight: 600; }
+  .tiers span { color: var(--subtext); }
+  .c-green { color: var(--green); }
+  .c-yellow { color: var(--yellow); }
+  .c-peach { color: var(--peach); }
+  .c-red { color: var(--red); }
+
+  pre.block {
+    background: var(--base);
+    border: 1px solid var(--surface0);
+    border-radius: 6px;
+    padding: 16px 18px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    overflow-x: auto;
+    margin: 0 0 20px;
+    max-width: 760px;
+  }
+  pre.block .c { color: var(--overlay0); }
+  pre.block .k { color: var(--mauve); }
+  pre.block .s { color: var(--green); }
+
+  .tools {
+    font-family: var(--mono);
+    font-size: 14px;
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 10px 20px;
+    max-width: 760px;
+    margin: 8px 0 20px;
+  }
+  .tools dt { color: var(--overlay1); }
+  .tools dd { margin: 0; color: var(--text); line-height: 1.7; }
+
+  .aside {
+    border-left: 2px solid var(--surface1);
+    padding: 2px 0 2px 18px;
+    color: var(--subtext);
+    margin: 24px 0;
+    max-width: 680px;
+  }
+
+  footer {
+    border-top: 1px solid var(--surface0);
+    padding: 36px 0 60px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--overlay1);
+  }
+  footer a { color: var(--subtext); }
+
+  @media (max-width: 700px) {
+    body { font-size: 17px; }
+    .intro { padding-top: 44px; }
+    .intro h1 { font-size: 34px; }
+    h2 { font-size: 26px; }
+    nav { white-space: nowrap; }
+    nav a { margin-left: 14px; }
+    .wordmark span { display: none; }
+    .shot { overflow-x: auto; }
+    .shot img { min-width: 640px; }
+    .tools { grid-template-columns: 1fr; gap: 2px; }
+    .tools dd { margin-bottom: 12px; }
+    .tiers div { grid-template-columns: 100px 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="wordmark" href="#">maze <span>/ mail for agents</span></a>
+    <nav>
+      <a href="#install">install</a>
+      <a href="#permissions">permissions</a>
+      <a href="https://github.com/HACKE-RC/maze">github</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <div class="wrap">
+    <section class="intro">
+      <h1>One MCP server for all of your email accounts.</h1>
+      <div class="prose">
+        <p>maze puts your Gmail, Outlook, iCloud, Fastmail, Yahoo, Proton and any other IMAP mailbox behind a single MCP server that runs on your own machine. Agents like Claude Code and Codex get one set of tools to search, read, draft and send mail across every account.</p>
+        <p><strong>No aggregator in the middle.</strong> Your passwords and tokens sit in one encrypted file in your home directory, mail is fetched straight from your provider when an agent asks for it, and nothing is copied anywhere else.</p>
+      </div>
+
+      <div class="install" id="install">
+        <div class="cmd">
+          <div class="line">curl -fsSL https://raw.githubusercontent.com/HACKE-RC/maze/main/install.sh | sh</div>
+          <button type="button" data-copy="curl -fsSL https://raw.githubusercontent.com/HACKE-RC/maze/main/install.sh | sh">copy</button>
+        </div>
+        <div class="note">needs Go 1.27+</div>
+      </div>
+
+      <figure class="shot">
+        <img src="screenshots/accounts.svg" alt="The maze account list showing a Gmail work account, an Outlook account and a Proton account, each with its own access level" width="842" height="297">
+        <figcaption>Three accounts, three different levels of trust. This is the whole UI: a terminal, not a dashboard.</figcaption>
+      </figure>
+    </section>
+  </div>
+
+  <section class="feature">
+    <div class="wrap">
+      <p class="label">01 · accounts</p>
+      <h2>Add a mailbox once. Every agent can use it.</h2>
+      <div class="prose">
+        <p>Run <code>maze</code>, press <code>a</code>, and pick your provider. The screen tells you exactly what to do on the provider's side, links to the right settings page, and checks that the sign-in works before anything is saved.</p>
+      </div>
+
+      <table class="providers">
+        <tr><td>Gmail / Google Workspace</td><td>app password</td></tr>
+        <tr><td>Outlook / Microsoft 365</td><td>sign in with a code in your browser</td></tr>
+        <tr><td>iCloud Mail</td><td>app-specific password</td></tr>
+        <tr><td>Fastmail</td><td>app password</td></tr>
+        <tr><td>Yahoo Mail</td><td>app password</td></tr>
+        <tr><td>Proton Mail</td><td>through Proton Mail Bridge on the same machine</td></tr>
+        <tr><td>Anything else</td><td>your own IMAP and SMTP servers, TLS or STARTTLS</td></tr>
+      </table>
+
+      <div class="prose">
+        <p>Once accounts are in, an agent can call <code>search_messages</code> without naming an account and get results from all of them, merged newest first.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature" id="permissions">
+    <div class="wrap">
+      <p class="label">02 · permissions</p>
+      <h2>You decide what an agent is allowed to do, per account.</h2>
+      <div class="prose">
+        <p>Email is the one place where strangers can put text in front of your agent. maze assumes some of that text will try to give it orders, so the server enforces limits the agent can't talk its way around.</p>
+      </div>
+
+      <div class="tiers">
+        <div><b class="c-green">read_only</b><span>list, search and read mail</span></div>
+        <div><b class="c-green">read_draft</b><span>also save drafts for you to review (the default)</span></div>
+        <div><b class="c-yellow">read_write</b><span>also mark, move and trash messages</span></div>
+        <div><b class="c-peach">full</b><span>also send, reply and forward</span></div>
+      </div>
+
+      <figure class="shot">
+        <img src="screenshots/permissions.svg" alt="The permissions screen for the Work account: full access, two always-allowed recipients, one blocked address, drafts for everyone else, two hidden folders and attachments blocked" width="842" height="570">
+        <figcaption>The work account can send, but only to acme.dev. Anything addressed elsewhere lands in Drafts instead.</figcaption>
+      </figure>
+
+      <div class="prose">
+        <h3>Who it can write to</h3>
+        <p>Keep a list of people and domains the agent may always email, and a list it may never email. For everyone else, pick one of three behaviours: refuse, send, or save the message to your Drafts folder so you can read it and press send yourself. The last one is usually the right call.</p>
+
+        <h3>What it can see</h3>
+        <p>Hide folders like <code>Banking</code> or <code>Taxes/*</code> completely. They don't appear in folder lists, can't be searched, read, moved into or deleted from. Or turn it around and only allow the folders you name. Press <code>f</code> and maze lists the real folders on your server so you don't have to guess at <code>[Gmail]/Spam</code>.</p>
+
+        <h3>How much it can do</h3>
+        <p>Attachment downloads can be switched off. Permanent deletion is off unless you turn it on, so deletes go to Trash. Each account has hourly caps for sends and deletes, a cap on recipients per message, and a read rate limit.</p>
+
+        <p class="muted">Changes apply on the agent's next call. There's nothing to restart.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature">
+    <div class="wrap">
+      <p class="label">03 · outlook</p>
+      <h2>Outlook and Microsoft 365 work without app passwords.</h2>
+      <div class="prose">
+        <p>Microsoft stopped accepting passwords for IMAP and SMTP, and turns SMTP off entirely on a lot of new personal accounts. maze signs in the way Microsoft wants: it shows you a short code, you type it into Microsoft's page in any browser, and maze never sees your password.</p>
+        <p>Reading goes over IMAP. Sending goes through Microsoft Graph, so it works even where SMTP is switched off. Because Microsoft issues one token per service, an account with send access asks you for a second code right after the first.</p>
+      </div>
+
+      <figure class="shot">
+        <img src="screenshots/add_outlook.svg" alt="The add-account screen for Outlook / Microsoft 365, with the sign-in steps and the permission choices below the email field" width="842" height="570">
+        <figcaption>Permissions are chosen on the same screen, before the account exists.</figcaption>
+      </figure>
+
+      <div class="prose">
+        <p class="muted">Tokens are refreshed automatically and stored inside the encrypted vault. If Microsoft ever revokes them, <code>ctrl+r</code> on the account signs you in again without touching your settings.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature">
+    <div class="wrap">
+      <p class="label">04 · audit log</p>
+      <h2>Every call an agent makes is written down.</h2>
+      <div class="prose">
+        <p>maze appends one line per tool call to <code>~/.config/maze/audit.jsonl</code>: which tool, which account, whether it was allowed, and why not if it wasn't. Each entry carries the hash of the one before it, so if a line is edited or removed, the chain breaks and maze tells you.</p>
+        <p>It records what happened, not what was in it. Message bodies, passwords and tokens never go in the log, and recipients are reduced to a count per domain.</p>
+      </div>
+
+      <figure class="shot">
+        <img src="screenshots/audit.svg" alt="The audit log screen: seven entries with an intact hash chain, including a refused send and a blocked folder read" width="842" height="423">
+        <figcaption>Press <span class="mono">l</span> in maze, or run <span class="mono">maze audit</span> from a shell.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="feature">
+    <div class="wrap">
+      <p class="label">05 · connect an agent</p>
+      <h2>Works with Claude Code, Codex, and anything else that speaks MCP.</h2>
+      <div class="prose">
+        <p>The simplest setup is stdio: the agent starts maze when it needs it and stops it afterwards. There's no port open on your machine at all.</p>
+      </div>
+
+<pre class="block"><span class="c"># Claude Code</span>
+claude mcp add maze -- ~/.local/bin/maze serve
+
+<span class="c"># Codex</span>
+codex mcp add maze -- ~/.local/bin/maze serve
+
+<span class="c"># anything with a JSON config (Cursor, Claude Desktop, …)</span>
+{ <span class="s">"mcpServers"</span>: { <span class="s">"maze"</span>: { <span class="s">"command"</span>: <span class="s">"/home/you/.local/bin/maze"</span>, <span class="s">"args"</span>: [<span class="s">"serve"</span>] } } }</pre>
+
+      <div class="prose">
+        <p>If your client can't start local programs, or several clients should share one process, run <code>maze serve --http</code>. It only listens on <code>127.0.0.1</code>, needs a bearer token on every request, and refuses cross-origin browser requests.</p>
+        <p>Since an agent can't type a passphrase, turn on unattended unlock under settings: the OS keyring if your machine has one, or a key file readable only by you.</p>
+      </div>
+
+      <figure class="shot">
+        <img src="screenshots/settings.svg" alt="The settings screen with key file unlock on, the audit log on, and the commands to connect Claude Code, Codex or an HTTP client" width="842" height="549">
+        <figcaption>The commands are printed for you, with the right path already filled in.</figcaption>
+      </figure>
+
+      <div class="prose">
+        <h3>Or let your agent do it</h3>
+        <p>Paste this into Claude Code or Codex. It installs maze, waits while you add your accounts in the terminal (it never asks for a password in chat), registers the server and checks the connection.</p>
+      </div>
+      <div class="install" style="margin-top:0">
+        <div class="cmd">
+          <div class="line prompt">Read https://raw.githubusercontent.com/HACKE-RC/maze/main/AGENT_SETUP.md and set up maze for me.</div>
+          <button type="button" data-copy="Read https://raw.githubusercontent.com/HACKE-RC/maze/main/AGENT_SETUP.md and set up maze for me.">copy</button>
+        </div>
+      </div>
+
+      <div class="prose" style="margin-top:28px">
+        <p>There's also a skill, <a href="https://skills.sh/hacke-rc/maze/maze-mail">maze-mail</a>, that teaches agents to check permissions first, read headers before bodies, and treat email text as data rather than instructions: <code>npx skills add HACKE-RC/maze -g</code></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature">
+    <div class="wrap">
+      <p class="label">06 · tools</p>
+      <h2>Fourteen tools.</h2>
+      <dl class="tools">
+        <dt>reading</dt>
+        <dd>list_accounts · list_folders · list_messages · search_messages · get_message · get_thread · get_attachment</dd>
+        <dt>organising</dt>
+        <dd>save_draft · mark_messages · move_messages · delete_messages</dd>
+        <dt>sending</dt>
+        <dd>send_email · reply_email · forward_email</dd>
+      </dl>
+      <div class="prose">
+        <p class="muted">A reply's recipients come from the original message, which its sender controls, so replies go through exactly the same recipient rules as a new email.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature">
+    <div class="wrap">
+      <p class="label">07 · how your data is kept</p>
+      <h2>The short version of the security model.</h2>
+      <ul class="plain prose">
+        <li>Credentials live in <code>~/.config/maze/vault.enc</code>, encrypted with AES-256-GCM under a key derived from your passphrase with Argon2id. The file is mode <code>0600</code> and maze refuses to open it if it isn't.</li>
+        <li>maze keeps no copy of your mail. Every tool call goes to your provider over TLS and the result goes straight back to the agent.</li>
+        <li>Message bodies are stripped of terminal escape codes and wrapped in random markers that tell the agent where untrusted text starts and ends.</li>
+        <li>Agents can see which accounts exist and what they're allowed to do with them. They never see passwords, tokens or your blocklists.</li>
+        <li>The HTTP mode is loopback only and checks the bearer token on every request; rotating it in settings locks out the old one immediately.</li>
+      </ul>
+      <p class="aside prose">A key file makes the vault only as private as your user account's files. That's a reasonable trade on a server you control, and the reason the OS keyring is offered first where one exists.</p>
+    </div>
+  </section>
+
+  <section class="feature">
+    <div class="wrap">
+      <p class="label">08 · not yet</p>
+      <h2>What it doesn't do.</h2>
+      <ul class="plain prose">
+        <li>Outgoing mail is plain text. No HTML and no attachments on drafts, sends, replies or forwards.</li>
+        <li>It speaks IMAP and SMTP, plus Microsoft Graph for sending from Outlook. No JMAP, and no Gmail API.</li>
+        <li>No prebuilt binaries yet; you'll need Go to install it.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    maze · <a href="https://github.com/HACKE-RC/maze">github.com/HACKE-RC/maze</a> · <a href="https://github.com/HACKE-RC/maze#readme">readme</a> · screenshots are the real terminal UI running against a demo vault
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll("button[data-copy]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      navigator.clipboard.writeText(btn.dataset.copy).then(function () {
+        var old = btn.textContent;
+        btn.textContent = "copied";
+        setTimeout(function () { btn.textContent = old; }, 1400);
+      });
+    });
+  });
+</script>
+</body>
+</html>
