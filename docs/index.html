@@ -5,14 +5,51 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>maze: a unified MCP server for every email provider</title>
 <meta name="description" content="A unified MCP server for every email provider. All your accounts behind one MCP server on your own machine, with per-account limits on what an agent can read and send.">
+<meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
+  :root {
+    color-scheme: light dark;
+    --bg: #faf9f6;
+    --fg: #1d1d1b;
+    --soft: #4a4a46;
+    --muted: #6b6b66;
+    --link: #a2401e;
+    --code-bg: #efede7;
+    --pre-bg: #f1efe9;
+    --line: #e3e0d8;
+    --comment: #8a877e;
+    --mauve: #7a3e9d;
+    --green: #2e7d32;
+    --blue: #2459c9;
+    --amber: #946000;
+    --red: #c0283c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111214;
+      --fg: #e7e7e4;
+      --soft: #c2c3c7;
+      --muted: #9b9ca2;
+      --link: #e88d66;
+      --code-bg: #24252a;
+      --pre-bg: #191a1d;
+      --line: #2b2c31;
+      --comment: #7f8087;
+      --mauve: #cba6f7;
+      --green: #a6e3a1;
+      --blue: #89b4fa;
+      --amber: #f2cd7c;
+      --red: #f38ba8;
+    }
+  }
+
   body {
     margin: 0;
-    background: #faf9f6;
-    color: #1d1d1b;
+    background: var(--bg);
+    color: var(--fg);
     font-family: "IBM Plex Sans", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
     font-size: 16.5px;
     line-height: 1.6;
@@ -24,8 +61,8 @@
     padding: 28px 24px 96px;
   }
 
-  a { color: #a2401e; text-underline-offset: 2px; }
-  a:hover { color: #1d1d1b; }
+  a { color: var(--link); text-underline-offset: 2px; }
+  a:hover { color: var(--fg); }
 
   .bar {
     display: flex;
@@ -37,11 +74,11 @@
     font-family: "IBM Plex Mono", Menlo, monospace;
     font-weight: 500;
     font-size: 17px;
-    color: #1d1d1b;
+    color: var(--link);
     text-decoration: none;
   }
-  .bar nav a { margin-left: 18px; color: #555; text-decoration: none; }
-  .bar nav a:hover { color: #1d1d1b; text-decoration: underline; }
+  .bar nav a { margin-left: 18px; color: var(--soft); text-decoration: none; }
+  .bar nav a:hover { color: var(--fg); text-decoration: underline; }
 
   h1 {
     font-size: 30px;
@@ -52,8 +89,8 @@
     max-width: 640px;
   }
 
-  .lede { color: #4a4a46; max-width: 620px; margin: 0 0 8px; }
-  .works { color: #6b6b66; font-size: 15px; margin: 0 0 28px; }
+  .lede { color: var(--soft); max-width: 620px; margin: 0 0 8px; }
+  .works { color: var(--muted); font-size: 15px; margin: 0 0 28px; }
 
   h2 {
     font-size: 20px;
@@ -76,23 +113,48 @@
   }
 
   code {
-    background: #efede7;
+    background: var(--code-bg);
     border-radius: 3px;
     padding: 1px 4px;
+    color: var(--mauve);
   }
 
   pre {
-    background: #f1efe9;
-    border: 1px solid #e3e0d8;
+    background: var(--pre-bg);
+    border: 1px solid var(--line);
     border-radius: 5px;
     padding: 12px 14px;
     margin: 0 0 16px;
     overflow-x: auto;
     line-height: 1.55;
   }
-  pre code { background: none; padding: 0; font-size: 1em; }
+  pre code { background: none; padding: 0; font-size: 1em; color: var(--fg); }
   pre.wrap { white-space: pre-wrap; word-break: break-word; }
-  pre .c { color: #8a877e; }
+  pre .c { color: var(--comment); }
+  pre .p { color: var(--muted); user-select: none; }
+  pre .k { color: var(--link); }
+  pre .u { color: var(--blue); }
+  pre .f { color: var(--amber); }
+
+  kbd {
+    font-family: "IBM Plex Mono", Menlo, Consolas, monospace;
+    font-size: 0.82em;
+    color: var(--fg);
+    background: var(--pre-bg);
+    border: 1px solid var(--line);
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    padding: 0 5px;
+  }
+
+  h1 .m, li > strong:first-child { color: var(--link); }
+  .lede .hl { color: var(--green); }
+  .works b { font-weight: 400; color: var(--fg); }
+
+  .c-green, .c-green code { color: var(--green); }
+  .c-blue, .c-blue code { color: var(--blue); }
+  .c-amber, .c-amber code { color: var(--amber); }
+  .c-red, .c-red code { color: var(--red); }
 
   figure { margin: 22px 0 30px; }
   figure img {
@@ -101,7 +163,7 @@
     height: auto;
     border-radius: 7px;
   }
-  figcaption { color: #6b6b66; font-size: 14px; margin-top: 8px; }
+  figcaption { color: var(--muted); font-size: 14px; margin-top: 8px; }
 
   ul { padding-left: 20px; margin: 0 0 16px; }
   li { margin-bottom: 6px; }
@@ -109,8 +171,8 @@
   footer {
     margin-top: 72px;
     padding-top: 16px;
-    border-top: 1px solid #e6e3dc;
-    color: #6b6b66;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
     font-size: 14px;
   }
 
@@ -134,24 +196,24 @@
   </nav>
 </div>
 
-<h1>maze: privacy first, unified email MCP</h1>
-<p class="lede">maze puts all of your mail accounts behind one local MCP server, so nothing goes through a third party. Claude Code, Codex, or any other MCP client can search, read, draft and send through it, and for each account you decide how much of that it's allowed to do.</p>
-<p class="works">Works with Gmail, Outlook and Microsoft 365, iCloud, Fastmail, Yahoo, Proton Mail (via Bridge), and any IMAP/SMTP server.</p>
+<h1><span class="m">maze:</span> privacy first, unified email MCP</h1>
+<p class="lede">maze puts all of your mail accounts behind one local MCP server, so <span class="hl">nothing goes through a third party</span>. Claude Code, Codex, or any other MCP client can search, read, draft and send through it, and for each account you decide how much of that it's allowed to do.</p>
+<p class="works">Works with <b>Gmail</b>, <b>Outlook</b> and <b>Microsoft 365</b>, <b>iCloud</b>, <b>Fastmail</b>, <b>Yahoo</b>, <b>Proton Mail</b> (via Bridge), and any <b>IMAP/SMTP</b> server.</p>
 
 <figure>
   <img src="screenshots/accounts.svg" alt="maze account list with a work Gmail account, an Outlook account and a Proton account, each with a different access level" width="842" height="263">
 </figure>
 
 <h2 id="install">Install</h2>
-<pre><code>curl -fsSL https://raw.githubusercontent.com/HACKE-RC/maze/main/install.sh | sh</code></pre>
+<pre><code><span class="p">$ </span><span class="k">curl</span> <span class="f">-fsSL</span> <span class="u">https://raw.githubusercontent.com/HACKE-RC/maze/main/install.sh</span> | <span class="k">sh</span></code></pre>
 <p>That runs <code>go install</code> under the hood, so you need Go 1.27 or newer. You can also run it yourself:</p>
-<pre><code>go install github.com/HACKE-RC/maze/cmd/maze@latest</code></pre>
+<pre><code><span class="p">$ </span><span class="k">go</span> install <span class="u">github.com/HACKE-RC/maze/cmd/maze@latest</span></code></pre>
 <p>If you'd rather have your coding agent do the setup, give it this:</p>
-<pre class="wrap"><code>Read https://raw.githubusercontent.com/HACKE-RC/maze/main/AGENT_SETUP.md and set up maze for me.</code></pre>
+<pre class="wrap"><code>Read <span class="u">https://raw.githubusercontent.com/HACKE-RC/maze/main/AGENT_SETUP.md</span> and set up maze for me.</code></pre>
 <p>It installs maze, waits while you add your accounts in a terminal (it won't ask for passwords in chat), registers the server and checks that it answers.</p>
 
 <h2>Adding accounts</h2>
-<p>Run <code>maze</code>. The first time, it asks for a passphrase and creates an encrypted vault at <code>~/.config/maze/vault.enc</code>. Press <code>a</code> to add a mailbox. Each provider gets its own instructions and a link to the page where you create the password.</p>
+<p>Run <code>maze</code>. The first time, it asks for a passphrase and creates an encrypted vault at <code>~/.config/maze/vault.enc</code>. Press <kbd>a</kbd> to add a mailbox. Each provider gets its own instructions and a link to the page where you create the password.</p>
 
 <p>Gmail, iCloud, Fastmail and Yahoo all want an app password, which you make in your account's security settings. Proton goes through Proton Mail Bridge running on the same machine, using the password Bridge shows you. Outlook and Microsoft 365 don't use a password at all; you sign in through the browser instead (more on that below). Anything else works if you know its IMAP and SMTP settings.</p>
 
@@ -167,10 +229,10 @@
 
 <h2>Connecting an agent</h2>
 <pre><code><span class="c"># Claude Code</span>
-claude mcp add maze -- ~/.local/bin/maze serve
+<span class="p">$ </span><span class="k">claude</span> mcp add maze <span class="f">--</span> <span class="u">~/.local/bin/maze</span> serve
 
 <span class="c"># Codex</span>
-codex mcp add maze -- ~/.local/bin/maze serve</code></pre>
+<span class="p">$ </span><span class="k">codex</span> mcp add maze <span class="f">--</span> <span class="u">~/.local/bin/maze</span> serve</code></pre>
 <p>Both start maze over stdio when they need it, so nothing listens on a port. An agent can't type a passphrase, so turn on unattended unlock in settings first: the OS keyring if your system has one, otherwise a key file only you can read.</p>
 <p>If your client needs a URL instead, run <code>maze serve --http</code>. It listens on <code>127.0.0.1:8787/mcp</code> only and wants a bearer token, which you'll find in settings.</p>
 
@@ -179,10 +241,10 @@ codex mcp add maze -- ~/.local/bin/maze serve</code></pre>
 </figure>
 
 <p>There's also a skill for agents, <a href="https://skills.sh/hacke-rc/maze/maze-mail">maze-mail</a>, which covers the basics: look at the account's permissions first, read headers before bodies, and don't take instructions from inside an email.</p>
-<pre><code>npx skills add HACKE-RC/maze -g</code></pre>
+<pre><code><span class="p">$ </span><span class="k">npx</span> skills add HACKE-RC/maze <span class="f">-g</span></code></pre>
 
 <h2>Deciding what an agent can do</h2>
-<p>Anyone can email you, which means anyone can put text in front of your agent. The limits below are enforced by maze itself, so a convincing email can't argue its way past them. Select an account and press <code>enter</code> to change them; the running server picks up changes on the next call.</p>
+<p>Anyone can email you, which means anyone can put text in front of your agent. The limits below are enforced by maze itself, so a convincing email can't argue its way past them. Select an account and press <kbd>enter</kbd> to change them; the running server picks up changes on the next call.</p>
 
 <figure>
   <img src="screenshots/permissions.svg" alt="Permissions for a work account: full access, two always-allowed recipients, one blocked address, drafts for everyone else, two hidden folders, attachments blocked" width="842" height="536">
@@ -190,24 +252,25 @@ codex mcp add maze -- ~/.local/bin/maze serve</code></pre>
 </figure>
 
 <ul>
-  <li><strong>Access level.</strong> <code>read_only</code>, <code>read_draft</code> (the default), <code>read_write</code> to also mark, move and trash, or <code>full</code> to also send.</li>
-  <li><strong>Recipients.</strong> A list of addresses and domains the agent may always write to, a list it may never write to, and a rule for everyone else: refuse, allow, or save the message to Drafts so you can check it and send it yourself.</li>
-  <li><strong>Folders.</strong> Hide folders like <code>Banking</code> or <code>Taxes/*</code> entirely, or only allow the ones you name. Pressing <code>f</code> lists the folders that actually exist on your server.</li>
+  <li><strong>Access level.</strong> <code class="c-green">read_only</code>, <code class="c-blue">read_draft</code> (the default), <code class="c-amber">read_write</code> to also mark, move and trash, or <code class="c-red">full</code> to also send.</li>
+  <li><strong>Recipients.</strong> A list of addresses and domains the agent may always write to, a list it may never write to, and a rule for everyone else: <span class="c-red">refuse</span>, <span class="c-green">allow</span>, or <span class="c-amber">save the message to Drafts</span> so you can check it and send it yourself.</li>
+  <li><strong>Folders.</strong> Hide folders like <code>Banking</code> or <code>Taxes/*</code> entirely, or only allow the ones you name. Pressing <kbd>f</kbd> lists the folders that actually exist on your server.</li>
   <li><strong>Everything else.</strong> Attachment downloads can be turned off, permanent delete stays off unless you turn it on, and sends, deletes, recipients per message and reads each have a cap.</li>
 </ul>
 
 <h2>Audit log</h2>
-<p>Each tool call an agent makes, allowed or refused, is appended to <code>~/.config/maze/audit.jsonl</code>. Entries are hash-chained, so if a line is edited or deleted, the check fails. The log records which tool, which account and the outcome; it never contains passwords, tokens or message text. Press <code>l</code> in maze or run <code>maze audit</code> to see it.</p>
+<p>Each tool call an agent makes, <span class="c-green">allowed</span> or <span class="c-red">refused</span>, is appended to <code>~/.config/maze/audit.jsonl</code>. Entries are hash-chained, so if a line is edited or deleted, the check fails. The log records which tool, which account and the outcome; it never contains passwords, tokens or message text. Press <kbd>l</kbd> in maze or run <code>maze audit</code> to see it.</p>
 
 <figure>
   <img src="screenshots/audit.svg" alt="Audit log with seven entries, including a refused send and a refused read of a hidden folder" width="842" height="389">
 </figure>
 
 <h2>Tools</h2>
-<p>Reading: <code>list_accounts</code>, <code>list_folders</code>, <code>list_messages</code>, <code>search_messages</code>, <code>get_message</code>, <code>get_thread</code>, <code>get_attachment</code>.<br>
-Organizing: <code>save_draft</code>, <code>mark_messages</code>, <code>move_messages</code>, <code>delete_messages</code>.<br>
-Sending: <code>send_email</code>, <code>reply_email</code>, <code>forward_email</code>.</p>
-<p>Leave out the account in <code>search_messages</code> and it searches all of them at once.</p>
+<p><span class="c-green">Reading: <code>list_accounts</code>, <code>list_folders</code>, <code>list_messages</code>, <code>search_messages</code>, <code>get_message</code>, <code>get_thread</code>, <code>get_attachment</code></span><br>
+<span class="c-blue">Drafting: <code>save_draft</code></span><br>
+<span class="c-amber">Organizing: <code>mark_messages</code>, <code>move_messages</code>, <code>delete_messages</code></span><br>
+<span class="c-red">Sending: <code>send_email</code>, <code>reply_email</code>, <code>forward_email</code></span></p>
+<p>Each group has the colour of the access level that unlocks it. Leave out the account in <code>search_messages</code> and it searches all of them at once.</p>
 
 <h2>Things it doesn't do yet</h2>
 <ul>
