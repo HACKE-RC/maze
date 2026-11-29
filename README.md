@@ -1,6 +1,6 @@
 # maze
 
-An MCP server to connect multiple email providers through a unified MCP server.
+A unified MCP server for every email provider.
 
 Website: https://hacke-rc.github.io/maze/
 
