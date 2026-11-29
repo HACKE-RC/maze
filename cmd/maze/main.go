@@ -5,6 +5,8 @@
 //	maze serve --http    MCP server on loopback HTTP with a bearer token
 //	maze keyfile         store the passphrase for unattended serve
 //	maze audit           show and verify the audit log
+//	maze info            the server that is running now
+//	maze update          install the newest release
 package main
 
 import (
@@ -26,6 +28,7 @@ import (
 	"github.com/HACKE-RC/maze/internal/security"
 	"github.com/HACKE-RC/maze/internal/tui"
 	"github.com/HACKE-RC/maze/internal/vault"
+	"github.com/HACKE-RC/maze/internal/version"
 )
 
 const usage = `maze: your mail accounts, encrypted on this machine, served to MCP agents.
@@ -36,6 +39,8 @@ Usage:
   maze serve --http [--listen A]  MCP server on http://127.0.0.1:8787/mcp: you start it
   maze keyfile [--remove]         let maze serve unlock by itself (see Unlocking)
   maze audit [-n 20]              recent agent activity, and a check of the audit log
+  maze info                       the server running now: address, pid, version
+  maze update [--check]           install the newest release (builds it with Go)
   maze version
 
 Every command takes --vault PATH (default $MAZE_VAULT_PATH or ~/.config/maze/vault.enc).
@@ -75,8 +80,12 @@ func main() {
 		err = runKeyfile(args)
 	case "audit":
 		err = runAudit(args)
+	case "info":
+		err = runInfo(args)
+	case "update":
+		err = runUpdate(args)
 	case "version":
-		fmt.Println(mcpserver.Name, mcpserver.Version)
+		fmt.Println(mcpserver.Name, version.Current)
 	case "help":
 		fmt.Print(usage)
 	default:
@@ -196,7 +205,7 @@ func runServe(args []string) error {
 	}
 	svc := mcpserver.New(store, audit, transport, logger)
 
-	fmt.Fprintf(out, "maze %s, MCP mail server\n", mcpserver.Version)
+	fmt.Fprintf(out, "maze %s, MCP mail server\n", version.Current)
 	fmt.Fprintf(out, "  vault     %s, unlocked with the %s\n", path, describeSource(source, path, c.keyFile))
 	printAccounts(out, snap.Accounts)
 	if snap.Security.AuditLogEnabled {
@@ -219,6 +228,7 @@ func runServe(args []string) error {
 		fmt.Fprintf(out, "  header    Authorization: Bearer %s\n", token)
 		fmt.Fprintf(out, "  e.g.      claude mcp add --transport http maze %s --header \"Authorization: Bearer %s\"\n", url, token)
 		fmt.Fprintln(out, "Listening. Agent calls are logged below; ctrl+c stops.")
+		defer recordServer(path, thisServer("http", ln.Addr().String(), describeSource(source, path, c.keyFile)), logger)()
 		return svc.RunHTTP(ctx, ln)
 	}
 
@@ -234,6 +244,7 @@ func runServe(args []string) error {
 	} else {
 		fmt.Fprintln(out, "Ready. Agent calls are logged below.")
 	}
+	defer recordServer(path, thisServer("stdio", "", describeSource(source, path, c.keyFile)), logger)()
 	err = svc.RunStdio(ctx)
 	if ctx.Err() != nil {
 		return nil // interrupted

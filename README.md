@@ -190,7 +190,7 @@ systemctl --user enable --now maze
 loginctl enable-linger "$USER"   # start at boot and keep running after you log out
 ```
 
-`systemctl --user status maze` shows whether it's running, and `journalctl --user -u maze -f` follows its log. Clients connect to `http://127.0.0.1:8787/mcp` with the header `Authorization: Bearer <token>`. The token is under Settings in `maze` and stays the same across restarts until you issue a new one.
+`maze info` prints the running server's URL, address, pid and version. `systemctl --user status maze` shows whether the service is up, and `journalctl --user -u maze -f` follows its log. Clients connect to `http://127.0.0.1:8787/mcp` with the header `Authorization: Bearer <token>`. The token is under Settings in `maze` and stays the same across restarts until you issue a new one.
 
 ### Agent skill
 
@@ -212,6 +212,8 @@ maze serve                      MCP server on stdio
 maze serve --http [--listen A]  MCP server on loopback HTTP (default 127.0.0.1:8787)
 maze keyfile [--remove]         write or remove vault.key (0600)
 maze audit [-n 20]              print recent agent calls and verify the hash chain
+maze info                       show the running server: address, pid, version
+maze update [--check]           install the newest release (needs Go)
 maze version
 ```
 
@@ -261,6 +263,15 @@ git clone https://github.com/HACKE-RC/maze.git
 cd maze
 go build -o ~/.local/bin/maze ./cmd/maze
 ```
+
+### Updating
+
+```bash
+maze update          # build and install the newest release over this binary
+maze update --check  # only say whether there is one
+```
+
+It runs the same `go install` as the install script, so it needs Go. maze never checks for updates on its own. A server that is already running keeps the old version until it restarts; `maze info` shows which version it is.
 
 ## Good to know
 

@@ -14,11 +14,11 @@ import (
 	"github.com/HACKE-RC/maze/internal/mail"
 	"github.com/HACKE-RC/maze/internal/security"
 	"github.com/HACKE-RC/maze/internal/vault"
+	"github.com/HACKE-RC/maze/internal/version"
 )
 
 const (
-	Name    = "maze-mail"
-	Version = "0.1.0"
+	Name = "maze-mail"
 
 	// maxUIDsPerCall bounds how many messages one mark/move/delete call may touch.
 	maxUIDsPerCall = 100
@@ -54,7 +54,7 @@ func New(store *vault.Store, audit *security.AuditLogger, transport string, logg
 		log:       logger,
 	}
 	s.server = mcp.NewServer(
-		&mcp.Implementation{Name: Name, Version: Version},
+		&mcp.Implementation{Name: Name, Version: version.Current},
 		&mcp.ServerOptions{Instructions: instructions},
 	)
 	s.registerTools()
