@@ -2,7 +2,7 @@
 
 An MCP server to connect multiple email providers through a unified MCP server.
 
-Website: https://rcx86.me/maze/
+Website: https://hacke-rc.github.io/maze/
 
 `maze` connects Gmail, Outlook / Microsoft 365, iCloud, Fastmail, Yahoo, Proton Mail Bridge, and custom IMAP/SMTP mailboxes to AI agents directly from your machine. Passwords and tokens stay in one local encrypted file (`~/.config/maze/vault.enc`, Argon2id + AES-256-GCM), and nothing is cached to disk or routed through a third-party service.
 
