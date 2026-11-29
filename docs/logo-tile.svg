@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="maze logo">
+  <rect width="64" height="64" fill="#efede7"/>
+  <g transform="translate(32 32) scale(0.62) translate(-32 -32)">
+    <path fill="none" stroke="#4b556e" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"
+          d="M10 37V20a4 4 0 0 1 6.6-3L32 30L47.4 17a4 4 0 0 1 6.6 3V44a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4"/>
+    <circle fill="#2e5bd6" cx="32" cy="40" r="2.6"/>
+  </g>
+</svg>
