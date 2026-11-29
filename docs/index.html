@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>maze: a unified MCP server for every email provider</title>
-<meta name="description" content="A unified MCP server for every email provider. All your accounts behind one MCP server on your own machine, with per-account limits on what an agent can read and send.">
+<meta name="description" content="Local-first, privacy-first MCP server for all your email accounts. Give AI agents granular access to Gmail, Outlook, iCloud, Fastmail, Yahoo, Proton Mail, and IMAP without a third party.">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,37 +26,43 @@
 </div>
 
 <h1><span class="m">maze:</span> privacy first, unified email MCP</h1>
-<p class="lede">maze puts all of your mail accounts behind one local MCP server, so nothing goes through a third party. Claude Code, Codex, or any other MCP client can search, read, draft and send through it, and for each account you decide how much of that it's allowed to do.</p>
-<p class="works">Works with <b>Gmail</b>, <b>Outlook</b> and <b>Microsoft 365</b>, <b>iCloud</b>, <b>Fastmail</b>, <b>Yahoo</b>, <b>Proton Mail</b> (via Bridge), and any <b>IMAP/SMTP</b> server.</p>
+<p class="lede">Give your AI agents access to all of your email accounts, without handing your inbox to a third party. maze is local-first and self-hostable, with granular permissions for every account.</p>
+<p class="works">Works with <b>Gmail</b>, <b>Outlook</b>, <b>iCloud</b>, <b>Fastmail</b>, <b>Yahoo</b>, <b>Proton Mail</b>, and any <b>IMAP/SMTP</b> server.</p>
 
 <figure>
-  <img src="screenshots/accounts.svg" alt="maze account list with a work Gmail account, an Outlook account and a Proton account, each with a different access level" width="842" height="263">
+  <img src="screenshots/accounts.svg" alt="maze showing Work Gmail, Personal Outlook and Private Proton accounts, each with its own access level" width="842" height="263">
 </figure>
 
-<h2 id="install">Install</h2>
+<h2>All your accounts, your rules</h2>
+<p>Give an agent full autonomy on one mailbox and keep another read-only. You set permissions per account in the terminal UI, and maze enforces them on every call.</p>
+
+<figure>
+  <img src="screenshots/permissions.svg" alt="Permissions for a work account: full access within acme.dev, drafts for everyone else, hidden folders and attachment blocking" width="842" height="536">
+  <figcaption>Full send access within acme.dev; mail to anyone else waits in Drafts.</figcaption>
+</figure>
+
+<ul>
+  <li><strong>Access level:</strong> read-only, drafts, organize, or full send access, set separately for each account.</li>
+  <li><strong>Recipients:</strong> allow specific people or domains, block others, or send everyone else to Drafts for review.</li>
+  <li><strong>Folders:</strong> hide private folders like Banking or Taxes, or limit an agent to specific folders.</li>
+  <li><strong>Limits:</strong> block attachment downloads, disable permanent delete, and cap how fast an agent can read or send.</li>
+</ul>
+
+<h2>Local-first and private</h2>
+<p>maze runs on your own machine or server. No third-party service sits between your mail provider and your agent, no mail is cached to disk, and your credentials stay encrypted in one local file.</p>
+<p>Every action an agent takes, allowed or refused, is recorded in a local audit log so you can always see what it touched.</p>
+
+<figure>
+  <img src="screenshots/audit.svg" alt="Audit log showing recent agent calls, including a refused send and a refused read of a hidden folder" width="842" height="389">
+</figure>
+
+<h2 id="install">Get started</h2>
 <pre><code><span class="p">$ </span><span class="k">curl</span> <span class="f">-fsSL</span> <span class="u">https://raw.githubusercontent.com/HACKE-RC/maze/main/install.sh</span> | <span class="k">sh</span></code></pre>
-<p>That runs <code>go install</code> under the hood, so you need Go 1.27 or newer. Later, <code>maze update</code> installs the newest release the same way. You can also run the install yourself:</p>
-<pre><code><span class="p">$ </span><span class="k">go</span> install <span class="u">github.com/HACKE-RC/maze/cmd/maze@latest</span></code></pre>
-<p>If you'd rather have your coding agent do the setup, give it this:</p>
+<p>Needs Go 1.27+. Then run <code>maze</code> to add your accounts. It walks you through signing into each provider and setting its permissions.</p>
+<p>Or paste this into your coding agent and let it handle setup:</p>
 <pre class="wrap"><code>Read <span class="u">https://raw.githubusercontent.com/HACKE-RC/maze/main/AGENT_SETUP.md</span> and set up maze for me.</code></pre>
-<p>It installs maze, waits while you add your accounts in a terminal (it won't ask for passwords in chat), registers the server and checks that it answers.</p>
 
-<h2>Adding accounts</h2>
-<p>Run <code>maze</code>. The first time, it asks for a passphrase and creates an encrypted vault at <code>~/.config/maze/vault.enc</code>. Press <kbd>a</kbd> to add a mailbox. Each provider gets its own instructions and a link to the page where you create the password.</p>
-
-<p>Gmail, iCloud, Fastmail and Yahoo all want an app password, which you make in your account's security settings. Proton goes through Proton Mail Bridge running on the same machine, using the password Bridge shows you. Outlook and Microsoft 365 don't use a password at all; you sign in through the browser instead (more on that below). Anything else works if you know its IMAP and SMTP settings.</p>
-
-<p>maze signs in before it saves, so a typo in a password shows up straight away instead of later in your agent.</p>
-
-<figure>
-  <img src="screenshots/add_outlook.svg" alt="Adding an Outlook account: sign-in steps and permission choices on one screen" width="842" height="536">
-  <figcaption>You pick the permissions on the same screen, before the account is saved.</figcaption>
-</figure>
-
-<h3>A note on Outlook</h3>
-<p>Microsoft no longer accepts passwords for IMAP or SMTP, and has SMTP switched off on many newer personal accounts. maze signs in with a short code you enter on Microsoft's own page, reads over IMAP, and sends through Microsoft Graph. If you allow sending, you'll be asked for a second code right after the first, because Microsoft hands out one token per service.</p>
-
-<h2>Connecting an agent</h2>
+<h2>Connect your agent</h2>
 <pre><code><span class="c"># Claude Code</span>
 <span class="p">$ </span><span class="k">claude</span> mcp add maze <span class="f">--</span> <span class="u">~/.local/bin/maze</span> serve
 
@@ -92,53 +98,12 @@
 
 <span class="c"># VS Code</span>
 <span class="p">$ </span><span class="k">code</span> <span class="f">--add-mcp</span> "{\"name\":\"maze\",\"type\":\"stdio\",\"command\":\"$HOME/.local/bin/maze\",\"args\":[\"serve\"]}"</code></pre>
-<p>They all start maze over stdio when they need it, so nothing listens on a port. An agent can't type a passphrase, so turn on unattended unlock in settings first: the OS keyring if your system has one, otherwise a key file only you can read.</p>
-<p>Cursor and Claude Desktop have no add command. The JSON for their config files is in the <a href="https://github.com/HACKE-RC/maze#connecting-an-agent">README</a>.</p>
-<p>If your client needs a URL instead, run <code>maze serve --http</code>. It listens on <code>127.0.0.1:8787/mcp</code> only and wants a bearer token, which you'll find in settings. To keep it running in the background, the README has a short <a href="https://github.com/HACKE-RC/maze#running-as-a-background-service">systemd guide</a>.</p>
-
-<figure>
-  <img src="screenshots/settings.svg" alt="maze settings screen showing key file unlock and the commands for Claude Code, Codex and HTTP" width="842" height="515">
-</figure>
-
-<p>There's also a skill for agents, <a href="https://skills.sh/hacke-rc/maze/maze-mail">maze-mail</a>, which covers the basics: look at the account's permissions first, read headers before bodies, and don't take instructions from inside an email.</p>
+<p>Runs locally over stdio by default, or as a self-hosted HTTP server with <code>maze serve --http</code>. Config snippets for Cursor, Claude Desktop and other clients are in the <a href="https://github.com/HACKE-RC/maze#connecting-an-agent">README</a>, along with a <a href="https://github.com/HACKE-RC/maze#running-as-a-background-service">background service guide</a>.</p>
+<p>Optional <a href="https://skills.sh/hacke-rc/maze/maze-mail">maze-mail</a> skill so agents check account permissions first and scan headers before opening full emails:</p>
 <pre><code><span class="p">$ </span><span class="k">npx</span> skills add HACKE-RC/maze <span class="f">-g</span></code></pre>
 
-<h2>Deciding what an agent can do</h2>
-<p>Anyone can email you, which means anyone can put text in front of your agent. The limits below are enforced by maze itself, so a convincing email can't argue its way past them. Select an account and press <kbd>enter</kbd> to change them; the running server picks up changes on the next call.</p>
-
-<figure>
-  <img src="screenshots/permissions.svg" alt="Permissions for a work account: full access, two always-allowed recipients, one blocked address, drafts for everyone else, two hidden folders, attachments blocked" width="842" height="536">
-  <figcaption>This account can send to anyone at acme.dev. Mail to anyone else ends up in Drafts instead.</figcaption>
-</figure>
-
-<ul>
-  <li><strong>Access level:</strong> <code>read_only</code>, <code>read_draft</code> (the default), <code>read_write</code> to also mark, move and trash, or <code>full</code> to also send.</li>
-  <li><strong>Recipients:</strong> a list of addresses and domains the agent may always write to, a list it may never write to, and a rule for everyone else: refuse, allow, or save the message to Drafts so you can check it and send it yourself.</li>
-  <li><strong>Folders:</strong> hide folders like <code>Banking</code> or <code>Taxes/*</code> entirely, or only allow the ones you name. Pressing <kbd>f</kbd> lists the folders that actually exist on your server.</li>
-  <li><strong>Everything else:</strong> attachment downloads can be turned off, permanent delete stays off unless you turn it on, and sends, deletes, recipients per message and reads each have a cap.</li>
-</ul>
-
-<h2>Audit log</h2>
-<p>Each tool call an agent makes, allowed or refused, is appended to <code>~/.config/maze/audit.jsonl</code>. Entries are hash-chained, so if a line is edited or deleted, the check fails. The log records which tool, which account and the outcome; it never contains passwords, tokens or message text. Press <kbd>l</kbd> in maze or run <code>maze audit</code> to see it.</p>
-
-<figure>
-  <img src="screenshots/audit.svg" alt="Audit log with seven entries, including a refused send and a refused read of a hidden folder" width="842" height="389">
-</figure>
-
-<h2>Tools</h2>
-<p>Reading: <code>list_accounts</code>, <code>list_folders</code>, <code>list_messages</code>, <code>search_messages</code>, <code>get_message</code>, <code>get_thread</code>, <code>get_attachment</code>.<br>
-Organizing: <code>save_draft</code>, <code>mark_messages</code>, <code>move_messages</code>, <code>delete_messages</code>.<br>
-Sending: <code>send_email</code>, <code>reply_email</code>, <code>forward_email</code>.</p>
-<p>Leave out the account in <code>search_messages</code> and it searches all of them at once.</p>
-
-<h2>Things it doesn't do yet</h2>
-<ul>
-  <li>Outgoing mail is plain text only, with no HTML and no attachments.</li>
-  <li>There are no prebuilt binaries, so installing needs Go.</li>
-</ul>
-
 <footer>
-  maze is open source on <a href="https://github.com/HACKE-RC/maze">GitHub</a>. The screenshots are the real terminal UI, run against a demo vault.
+  maze is open source on <a href="https://github.com/HACKE-RC/maze">GitHub</a>. Full setup details, Outlook notes and CLI reference are in the <a href="https://github.com/HACKE-RC/maze#readme">README</a>.
 </footer>
 
 </div>

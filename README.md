@@ -3,22 +3,19 @@
 
 [![CI](https://github.com/HACKE-RC/maze/actions/workflows/ci.yml/badge.svg)](https://github.com/HACKE-RC/maze/actions/workflows/ci.yml)
 
-A unified MCP server for every email provider. Connects Gmail, Outlook, iCloud, Fastmail, Yahoo, Proton Mail, and any IMAP/SMTP server to your AI agents. Runs on your machine, so nothing goes through a third party.
+A unified MCP server for every email provider. Give your AI agents access to Gmail, Outlook, iCloud, Fastmail, Yahoo, Proton Mail, or any IMAP/SMTP mailbox, with granular permissions per account and no third party in between. Local-first and self-hostable.
 
 To learn more, see [hacke-rc.github.io/maze](https://hacke-rc.github.io/maze/).
 
 ## Features
 
-- One MCP server for all your mailboxes
-- Runs locally over stdio or loopback HTTP
-- Credentials encrypted in a single vault file (Argon2id + AES-256-GCM)
-- Per-account access levels: read only, drafts, organize, or send
-- Recipient allow and deny lists, with save-to-Drafts for everyone else
-- Hidden folders, attachment blocking, and rate limits
-- Hash-chained audit log of every agent call
-- Terminal UI for adding accounts and setting permissions
-- 14 MCP tools for reading, searching, drafting, organizing, and sending
-- Nothing cached to disk
+- All your mailboxes behind one MCP server (Gmail, Outlook, iCloud, Fastmail, Yahoo, Proton Mail, custom IMAP/SMTP)
+- Local-first and self-hostable, with no third party touching your mail and nothing cached to disk
+- Granular permissions per account: read-only, drafts, organize, or full send access
+- Recipient allow/deny lists, save-to-Drafts for unlisted recipients, hidden folders, attachment blocking, and rate limits
+- Credentials encrypted in one local vault file
+- Tamper-evident audit log of every agent call
+- Terminal UI to add accounts, edit permissions, and inspect the audit log
 
 ## Contents
 
@@ -63,14 +60,14 @@ Run `maze` and press `a`:
 
 ### Permissions and safety
 
-Incoming email can contain prompt injections, so each account has its own policy. Press `enter` (or `p`) on an account in `maze` to edit it. Changes take effect on the next MCP call without restarting `maze serve`.
+Each account has its own permissions, so you can give an agent full autonomy on one inbox and keep another read-only. Press `enter` (or `p`) on an account in `maze` to edit them; changes apply on the next call without restarting `maze serve`.
 
 - **Access:** `read_only`, `read_draft`, `read_write` (mark/move/trash), or `full` (send).
 - **Sending rules:** an **Always allow** list (`alice@example.com`, `@company.com`; press `m` to add yourself) and a **Never allow** list. For **Everyone else**, choose `deny`, `draft` (saves the message to Drafts for you to review instead of sending), or `allow`.
 - **Folders:** hide folders (`Banking`, `[Gmail]/Spam`, `Private/*`) from listing, reading, searching, moving, and deleting, or restrict the agent to an explicit list. Press `f` inside either list to pick from your live IMAP folders.
 - **Attachments and deletes:** turn attachment downloads off, keep permanent delete off (deletes go to Trash by default), and cap sends/hour, recipients/message, deletes/hour, and reads/minute.
 
-Message bodies and text attachments are stripped of control/ANSI sequences and wrapped in randomized untrusted-data boundaries before an agent sees them. Every allowed and denied call is appended to `~/.config/maze/audit.jsonl` as a SHA-256 hash chain (metadata only, never secrets or bodies). Press `l` in `maze` or run `maze audit` to inspect and verify the log.
+Credentials are stored encrypted in `~/.config/maze/vault.enc` (Argon2id + AES-256-GCM). Message bodies and text attachments are stripped of control/ANSI sequences and wrapped in randomized untrusted-data boundaries before an agent sees them. Every allowed and denied call is appended to `~/.config/maze/audit.jsonl` as a SHA-256 hash chain (metadata only, never secrets or bodies). Press `l` in `maze` or run `maze audit` to inspect and verify the log.
 
 ### Connecting an agent
 
