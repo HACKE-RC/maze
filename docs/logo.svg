@@ -8,6 +8,6 @@
     }
   </style>
   <path class="wall" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
-        d="M10 10H48a6 6 0 0 1 6 6V48a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6V28a6 6 0 0 1 6-6H36a6 6 0 0 1 6 6V36a6 6 0 0 1-6 6H24"/>
-  <circle class="dot" cx="31" cy="32" r="2.4"/>
+        d="M10 37V20a4 4 0 0 1 6.6-3L32 30L47.4 17a4 4 0 0 1 6.6 3V44a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4"/>
+  <circle class="dot" cx="32" cy="40" r="2.4"/>
 </svg>
