@@ -2,9 +2,9 @@
 
 A unified MCP server for every email provider.
 
-Website: https://hacke-rc.github.io/maze/
-
 maze connects Gmail, Outlook, iCloud, Fastmail, Yahoo, Proton Mail, and any IMAP/SMTP server to your AI agents. Everything runs on your machine. Your credentials stay encrypted in one file (`~/.config/maze/vault.enc`, using Argon2id + AES-256-GCM), and nothing touches a third party's servers.
+
+To learn more, see [hacke-rc.github.io/maze](https://hacke-rc.github.io/maze/).
 
 ## Install
 
@@ -70,16 +70,39 @@ claude mcp add maze -- ~/.local/bin/maze serve
 
 # OpenAI Codex CLI
 codex mcp add maze -- ~/.local/bin/maze serve
+
+# Gemini CLI
+gemini mcp add -s user maze ~/.local/bin/maze serve
+
+# GitHub Copilot CLI
+copilot mcp add maze -- ~/.local/bin/maze serve
+
+# OpenCode
+opencode mcp add maze --global -- ~/.local/bin/maze serve
+
+# pi
+pi mcp add maze -- ~/.local/bin/maze serve
+
+# Amp
+amp mcp add maze -- ~/.local/bin/maze serve
+
+# Cline
+cline mcp add maze --yes -- ~/.local/bin/maze serve
+
+# Kiro
+kiro-cli mcp add --name maze --command "$HOME/.local/bin/maze" --args serve --scope global
+
+# Qwen Code
+qwen mcp add maze ~/.local/bin/maze serve
+
+# Devin CLI (Windsurf)
+devin mcp add -s user maze -- ~/.local/bin/maze serve
+
+# VS Code
+code --add-mcp "{\"name\":\"maze\",\"type\":\"stdio\",\"command\":\"$HOME/.local/bin/maze\",\"args\":[\"serve\"]}"
 ```
 
-Or add it to your client config by hand:
-
-```toml
-# ~/.codex/config.toml
-[mcp_servers.maze]
-command = "/home/<user>/.local/bin/maze"
-args = ["serve"]
-```
+Cursor, Claude Desktop and other clients without an add command take this JSON in their MCP config file. Cursor reads `~/.cursor/mcp.json`; Claude Desktop opens its file from Settings → Developer → Edit Config.
 
 ```json
 {
@@ -90,6 +113,17 @@ args = ["serve"]
     }
   }
 }
+```
+
+Zed and Goose add servers through their own screens, with `~/.local/bin/maze serve` as the command. In Zed it's Settings → AI → MCP Servers → Add Server → Add Local Server; in Goose, `goose configure` → Add Extension → Command-line Extension.
+
+Codex can also be set up by hand:
+
+```toml
+# ~/.codex/config.toml
+[mcp_servers.maze]
+command = "/home/<user>/.local/bin/maze"
+args = ["serve"]
 ```
 
 If you need HTTP (for example, several clients sharing one process), start the loopback server:
@@ -105,6 +139,33 @@ It binds `127.0.0.1:8787/mcp` (loopback only), requires the vault's bearer token
 url = "http://127.0.0.1:8787/mcp"
 bearer_token_env_var = "MAZE_HTTP_TOKEN"
 ```
+
+### Running as a background service
+
+With HTTP you'll usually want `maze serve --http` to stay up on its own. On Linux a systemd user service does that. Turn on **Key file** unlock first (`maze`, then `s`), because a service can't type a passphrase.
+
+```ini
+# ~/.config/systemd/user/maze.service
+[Unit]
+Description=maze MCP email server
+After=network-online.target
+
+[Service]
+ExecStart=%h/.local/bin/maze serve --http
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target
+```
+
+```bash
+systemctl --user daemon-reload
+systemctl --user enable --now maze
+loginctl enable-linger "$USER"   # start at boot and keep running after you log out
+```
+
+`systemctl --user status maze` shows whether it's running, and `journalctl --user -u maze -f` follows its log. Clients connect to `http://127.0.0.1:8787/mcp` with the header `Authorization: Bearer <token>`. The token is under Settings in `maze` and stays the same across restarts until you issue a new one.
 
 ## Agent skill
 

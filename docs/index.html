@@ -9,167 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<style>
-  :root {
-    color-scheme: light dark;
-    --bg: #faf9f6;
-    --fg: #1d1d1b;
-    --soft: #4a4a46;
-    --muted: #6b6b66;
-    --link: #2e5bd6;
-    --code-bg: #efede7;
-    --pre-bg: #f1efe9;
-    --line: #e3e0d8;
-    --comment: #8a877e;
-    --blue: #0b7285;
-    --amber: #946000;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #111214;
-      --fg: #e7e7e4;
-      --soft: #c2c3c7;
-      --muted: #9b9ca2;
-      --link: #7aa2f7;
-      --code-bg: #24252a;
-      --pre-bg: #191a1d;
-      --line: #2b2c31;
-      --comment: #7f8087;
-      --blue: #7dcfff;
-      --amber: #e0af68;
-    }
-  }
-
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--fg);
-    font-family: "IBM Plex Sans", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
-    font-size: 16.5px;
-    line-height: 1.6;
-  }
-
-  .page {
-    max-width: 760px;
-    margin: 0 auto;
-    padding: 28px 24px 96px;
-  }
-
-  a { color: var(--link); text-underline-offset: 2px; }
-  a:hover { color: var(--fg); }
-
-  .bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    font-size: 15px;
-  }
-  .bar .name {
-    font-family: "IBM Plex Mono", Menlo, monospace;
-    font-weight: 500;
-    font-size: 17px;
-    color: var(--link);
-    text-decoration: none;
-  }
-  .bar nav a { margin-left: 18px; color: var(--soft); text-decoration: none; }
-  .bar nav a:hover { color: var(--fg); text-decoration: underline; }
-
-  h1 {
-    font-size: 30px;
-    line-height: 1.25;
-    font-weight: 600;
-    letter-spacing: -0.012em;
-    margin: 64px 0 14px;
-  }
-
-  .lede { color: var(--soft); margin: 0 0 8px; }
-  .works { color: var(--muted); font-size: 15px; margin: 0 0 28px; }
-
-  h2 {
-    font-size: 20px;
-    font-weight: 600;
-    letter-spacing: -0.005em;
-    margin: 64px 0 10px;
-  }
-
-  h3 {
-    font-size: 16.5px;
-    font-weight: 600;
-    margin: 28px 0 6px;
-  }
-
-  p { margin: 0 0 14px; }
-
-  code, pre {
-    font-family: "IBM Plex Mono", Menlo, Consolas, monospace;
-    font-size: 0.86em;
-  }
-
-  code {
-    background: var(--code-bg);
-    border-radius: 3px;
-    padding: 1px 4px;
-  }
-
-  pre {
-    background: var(--pre-bg);
-    border: 1px solid var(--line);
-    border-radius: 5px;
-    padding: 12px 14px;
-    margin: 0 0 16px;
-    overflow-x: auto;
-    line-height: 1.55;
-  }
-  pre code { background: none; padding: 0; font-size: 1em; color: var(--fg); }
-  pre.wrap { white-space: pre-wrap; word-break: break-word; }
-  pre .c { color: var(--comment); }
-  pre .p { color: var(--muted); user-select: none; }
-  pre .k { color: var(--link); }
-  pre .u { color: var(--blue); }
-  pre .f { color: var(--amber); }
-
-  kbd {
-    font-family: "IBM Plex Mono", Menlo, Consolas, monospace;
-    font-size: 0.82em;
-    color: var(--fg);
-    background: var(--pre-bg);
-    border: 1px solid var(--line);
-    border-bottom-width: 2px;
-    border-radius: 4px;
-    padding: 0 5px;
-  }
-
-  h1 .m, li > strong:first-child { color: var(--link); }
-  .works b { font-weight: 400; color: var(--fg); }
-
-  figure { margin: 22px 0 30px; }
-  figure img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 7px;
-  }
-  figcaption { color: var(--muted); font-size: 14px; margin-top: 8px; }
-
-  ul { padding-left: 20px; margin: 0 0 16px; }
-  li { margin-bottom: 6px; }
-
-  footer {
-    margin-top: 72px;
-    padding-top: 16px;
-    border-top: 1px solid var(--line);
-    color: var(--muted);
-    font-size: 14px;
-  }
-
-  @media (max-width: 600px) {
-    body { font-size: 16px; }
-    h1 { font-size: 25px; margin-top: 44px; }
-    .bar nav a { margin-left: 12px; }
-    figure { overflow-x: auto; }
-    figure img { min-width: 620px; }
-  }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="page">
@@ -218,9 +58,40 @@
 <span class="p">$ </span><span class="k">claude</span> mcp add maze <span class="f">--</span> <span class="u">~/.local/bin/maze</span> serve
 
 <span class="c"># Codex</span>
-<span class="p">$ </span><span class="k">codex</span> mcp add maze <span class="f">--</span> <span class="u">~/.local/bin/maze</span> serve</code></pre>
-<p>Both start maze over stdio when they need it, so nothing listens on a port. An agent can't type a passphrase, so turn on unattended unlock in settings first: the OS keyring if your system has one, otherwise a key file only you can read.</p>
-<p>If your client needs a URL instead, run <code>maze serve --http</code>. It listens on <code>127.0.0.1:8787/mcp</code> only and wants a bearer token, which you'll find in settings.</p>
+<span class="p">$ </span><span class="k">codex</span> mcp add maze <span class="f">--</span> <span class="u">~/.local/bin/maze</span> serve
+
+<span class="c"># Gemini CLI</span>
+<span class="p">$ </span><span class="k">gemini</span> mcp add <span class="f">-s</span> user maze <span class="u">~/.local/bin/maze</span> serve
+
+<span class="c"># GitHub Copilot CLI</span>
+<span class="p">$ </span><span class="k">copilot</span> mcp add maze <span class="f">--</span> <span class="u">~/.local/bin/maze</span> serve
+
+<span class="c"># OpenCode</span>
+<span class="p">$ </span><span class="k">opencode</span> mcp add maze <span class="f">--global</span> <span class="f">--</span> <span class="u">~/.local/bin/maze</span> serve
+
+<span class="c"># pi</span>
+<span class="p">$ </span><span class="k">pi</span> mcp add maze <span class="f">--</span> <span class="u">~/.local/bin/maze</span> serve
+
+<span class="c"># Amp</span>
+<span class="p">$ </span><span class="k">amp</span> mcp add maze <span class="f">--</span> <span class="u">~/.local/bin/maze</span> serve
+
+<span class="c"># Cline</span>
+<span class="p">$ </span><span class="k">cline</span> mcp add maze <span class="f">--yes</span> <span class="f">--</span> <span class="u">~/.local/bin/maze</span> serve
+
+<span class="c"># Kiro</span>
+<span class="p">$ </span><span class="k">kiro-cli</span> mcp add <span class="f">--name</span> maze <span class="f">--command</span> <span class="u">"$HOME/.local/bin/maze"</span> <span class="f">--args</span> serve <span class="f">--scope</span> global
+
+<span class="c"># Qwen Code</span>
+<span class="p">$ </span><span class="k">qwen</span> mcp add maze <span class="u">~/.local/bin/maze</span> serve
+
+<span class="c"># Devin CLI (Windsurf)</span>
+<span class="p">$ </span><span class="k">devin</span> mcp add <span class="f">-s</span> user maze <span class="f">--</span> <span class="u">~/.local/bin/maze</span> serve
+
+<span class="c"># VS Code</span>
+<span class="p">$ </span><span class="k">code</span> <span class="f">--add-mcp</span> "{\"name\":\"maze\",\"type\":\"stdio\",\"command\":\"$HOME/.local/bin/maze\",\"args\":[\"serve\"]}"</code></pre>
+<p>They all start maze over stdio when they need it, so nothing listens on a port. An agent can't type a passphrase, so turn on unattended unlock in settings first: the OS keyring if your system has one, otherwise a key file only you can read.</p>
+<p>Cursor and Claude Desktop have no add command. The JSON for their config files is in the <a href="https://github.com/HACKE-RC/maze#connecting-an-agent">README</a>.</p>
+<p>If your client needs a URL instead, run <code>maze serve --http</code>. It listens on <code>127.0.0.1:8787/mcp</code> only and wants a bearer token, which you'll find in settings. To keep it running in the background, the README has a short <a href="https://github.com/HACKE-RC/maze#running-as-a-background-service">systemd guide</a>.</p>
 
 <figure>
   <img src="screenshots/settings.svg" alt="maze settings screen showing key file unlock and the commands for Claude Code, Codex and HTTP" width="842" height="515">
