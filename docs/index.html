@@ -16,16 +16,13 @@
     --fg: #1d1d1b;
     --soft: #4a4a46;
     --muted: #6b6b66;
-    --link: #c4500c;
+    --link: #2e5bd6;
     --code-bg: #efede7;
     --pre-bg: #f1efe9;
     --line: #e3e0d8;
     --comment: #8a877e;
-    --mauve: #7a3e9d;
-    --green: #17794a;
-    --blue: #2459c9;
+    --blue: #0b7285;
     --amber: #946000;
-    --red: #c0283c;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -33,16 +30,13 @@
       --fg: #e7e7e4;
       --soft: #c2c3c7;
       --muted: #9b9ca2;
-      --link: #ff9a4d;
+      --link: #7aa2f7;
       --code-bg: #24252a;
       --pre-bg: #191a1d;
       --line: #2b2c31;
       --comment: #7f8087;
-      --mauve: #cba6f7;
-      --green: #5ed39a;
-      --blue: #89b4fa;
-      --amber: #f2cd7c;
-      --red: #f38ba8;
+      --blue: #7dcfff;
+      --amber: #e0af68;
     }
   }
 
@@ -115,7 +109,6 @@
     background: var(--code-bg);
     border-radius: 3px;
     padding: 1px 4px;
-    color: var(--mauve);
   }
 
   pre {
@@ -147,13 +140,7 @@
   }
 
   h1 .m, li > strong:first-child { color: var(--link); }
-  .lede .hl { color: var(--green); }
   .works b { font-weight: 400; color: var(--fg); }
-
-  .c-green, .c-green code { color: var(--green); }
-  .c-blue, .c-blue code { color: var(--blue); }
-  .c-amber, .c-amber code { color: var(--amber); }
-  .c-red, .c-red code { color: var(--red); }
 
   figure { margin: 22px 0 30px; }
   figure img {
@@ -196,7 +183,7 @@
 </div>
 
 <h1><span class="m">maze:</span> privacy first, unified email MCP</h1>
-<p class="lede">maze puts all of your mail accounts behind one local MCP server, so <span class="hl">nothing goes through a third party</span>. Claude Code, Codex, or any other MCP client can search, read, draft and send through it, and for each account you decide how much of that it's allowed to do.</p>
+<p class="lede">maze puts all of your mail accounts behind one local MCP server, so nothing goes through a third party. Claude Code, Codex, or any other MCP client can search, read, draft and send through it, and for each account you decide how much of that it's allowed to do.</p>
 <p class="works">Works with <b>Gmail</b>, <b>Outlook</b> and <b>Microsoft 365</b>, <b>iCloud</b>, <b>Fastmail</b>, <b>Yahoo</b>, <b>Proton Mail</b> (via Bridge), and any <b>IMAP/SMTP</b> server.</p>
 
 <figure>
@@ -251,25 +238,24 @@
 </figure>
 
 <ul>
-  <li><strong>Access level.</strong> <code class="c-green">read_only</code>, <code class="c-blue">read_draft</code> (the default), <code class="c-amber">read_write</code> to also mark, move and trash, or <code class="c-red">full</code> to also send.</li>
-  <li><strong>Recipients.</strong> A list of addresses and domains the agent may always write to, a list it may never write to, and a rule for everyone else: <span class="c-red">refuse</span>, <span class="c-green">allow</span>, or <span class="c-amber">save the message to Drafts</span> so you can check it and send it yourself.</li>
+  <li><strong>Access level.</strong> <code>read_only</code>, <code>read_draft</code> (the default), <code>read_write</code> to also mark, move and trash, or <code>full</code> to also send.</li>
+  <li><strong>Recipients.</strong> A list of addresses and domains the agent may always write to, a list it may never write to, and a rule for everyone else: refuse, allow, or save the message to Drafts so you can check it and send it yourself.</li>
   <li><strong>Folders.</strong> Hide folders like <code>Banking</code> or <code>Taxes/*</code> entirely, or only allow the ones you name. Pressing <kbd>f</kbd> lists the folders that actually exist on your server.</li>
   <li><strong>Everything else.</strong> Attachment downloads can be turned off, permanent delete stays off unless you turn it on, and sends, deletes, recipients per message and reads each have a cap.</li>
 </ul>
 
 <h2>Audit log</h2>
-<p>Each tool call an agent makes, <span class="c-green">allowed</span> or <span class="c-red">refused</span>, is appended to <code>~/.config/maze/audit.jsonl</code>. Entries are hash-chained, so if a line is edited or deleted, the check fails. The log records which tool, which account and the outcome; it never contains passwords, tokens or message text. Press <kbd>l</kbd> in maze or run <code>maze audit</code> to see it.</p>
+<p>Each tool call an agent makes, allowed or refused, is appended to <code>~/.config/maze/audit.jsonl</code>. Entries are hash-chained, so if a line is edited or deleted, the check fails. The log records which tool, which account and the outcome; it never contains passwords, tokens or message text. Press <kbd>l</kbd> in maze or run <code>maze audit</code> to see it.</p>
 
 <figure>
   <img src="screenshots/audit.svg" alt="Audit log with seven entries, including a refused send and a refused read of a hidden folder" width="842" height="389">
 </figure>
 
 <h2>Tools</h2>
-<p><span class="c-green">Reading: <code>list_accounts</code>, <code>list_folders</code>, <code>list_messages</code>, <code>search_messages</code>, <code>get_message</code>, <code>get_thread</code>, <code>get_attachment</code></span><br>
-<span class="c-blue">Drafting: <code>save_draft</code></span><br>
-<span class="c-amber">Organizing: <code>mark_messages</code>, <code>move_messages</code>, <code>delete_messages</code></span><br>
-<span class="c-red">Sending: <code>send_email</code>, <code>reply_email</code>, <code>forward_email</code></span></p>
-<p>Each group has the colour of the access level that unlocks it. Leave out the account in <code>search_messages</code> and it searches all of them at once.</p>
+<p>Reading: <code>list_accounts</code>, <code>list_folders</code>, <code>list_messages</code>, <code>search_messages</code>, <code>get_message</code>, <code>get_thread</code>, <code>get_attachment</code>.<br>
+Organizing: <code>save_draft</code>, <code>mark_messages</code>, <code>move_messages</code>, <code>delete_messages</code>.<br>
+Sending: <code>send_email</code>, <code>reply_email</code>, <code>forward_email</code>.</p>
+<p>Leave out the account in <code>search_messages</code> and it searches all of them at once.</p>
 
 <h2>Things it doesn't do yet</h2>
 <ul>
