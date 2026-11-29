@@ -6,6 +6,20 @@ maze connects Gmail, Outlook, iCloud, Fastmail, Yahoo, Proton Mail, and any IMAP
 
 To learn more, see [hacke-rc.github.io/maze](https://hacke-rc.github.io/maze/).
 
+## Contents
+
+- [Install](#install)
+- [Setup](#setup)
+- [Permissions and safety](#permissions-and-safety)
+- [Connecting an agent](#connecting-an-agent)
+  - [Unlocking for `maze serve`](#unlocking-for-maze-serve)
+  - [Adding it to your client](#adding-it-to-your-client)
+  - [Running as a background service](#running-as-a-background-service)
+- [Agent skill](#agent-skill)
+- [CLI](#cli)
+- [MCP tools](#mcp-tools)
+- [Good to know](#good-to-know)
+
 ## Install
 
 Requires Go 1.27+ (or Go 1.21+ with `GOTOOLCHAIN=auto`).
@@ -51,6 +65,19 @@ Press `a` to add a mailbox:
 - Outlook / Microsoft 365 signs in through a browser device code. Reading goes over IMAP (`XOAUTH2`) and sending goes through Microsoft Graph (`Mail.Send`), since Microsoft disables SMTP AUTH on many new personal accounts. If you want to use your own Entra app registration instead of the built-in public client ID, set `MAZE_MS_CLIENT_ID` and `MAZE_MS_TENANT`.
 - Anything else uses custom IMAP/SMTP hosts, ports, and TLS/STARTTLS.
 
+## Permissions and safety
+
+Because incoming email can contain prompt injections, each account has its own policy. Press `enter` (or `p`) on an account in `maze` to edit it; changes take effect on the next MCP call without restarting `maze serve`.
+
+- **Access:** `read_only`, `read_draft`, `read_write` (mark/move/trash), or `full` (send).
+- **Sending rules:** maintain an **Always allow** list (`alice@example.com`, `@company.com`; press `m` to add yourself) and a **Never allow** denylist. For **Everyone else**, choose `deny`, `draft` (saves the message to Drafts for you to review instead of sending), or `allow`.
+- **Folders:** hide specific folders (`Banking`, `[Gmail]/Spam`, `Private/*`) from listing, reading, searching, moving, and deleting, or restrict the agent to an explicit list. Press `f` inside either list to pick directly from your live IMAP folders.
+- **Attachments & deletes:** toggle attachment downloads off, keep permanent delete off (deletes go to Trash by default), and cap sends/hour, recipients/message, deletes/hour, and reads/minute.
+
+Message bodies and text attachments are stripped of control/ANSI sequences and wrapped in randomized untrusted-data boundaries before being returned to an agent. Every allowed and denied call is appended to `~/.config/maze/audit.jsonl` as a SHA-256 hash chain (metadata only, never secrets or bodies). Press `l` in `maze` or run `maze audit` to inspect and verify the log.
+
+## Connecting an agent
+
 ### Unlocking for `maze serve`
 
 When an MCP client launches `maze serve` over stdio, there is no terminal to type a passphrase into. Open `maze`, press `s` for Settings, and enable either:
@@ -60,7 +87,7 @@ When an MCP client launches `maze serve` over stdio, there is no terminal to typ
 
 `maze serve` checks unlock sources in this order: `--key-file` / `$MAZE_KEY_FILE`, `vault.key` next to the vault, `$MAZE_PASSPHRASE`, then the OS keyring. Note that `vault.key` trades passphrase protection at rest for unattended startup.
 
-### Connecting an agent
+### Adding it to your client
 
 Use stdio if your client supports it — no listening port, and the client starts and stops `maze` automatically:
 
@@ -178,17 +205,6 @@ npx skills add HACKE-RC/maze -g
 ```
 
 Codex also discovers `.agents/skills/maze-mail/` automatically inside this repo.
-
-## Permissions and safety
-
-Because incoming email can contain prompt injections, each account has its own policy. Press `enter` (or `p`) on an account in `maze` to edit it; changes take effect on the next MCP call without restarting `maze serve`.
-
-- **Access:** `read_only`, `read_draft`, `read_write` (mark/move/trash), or `full` (send).
-- **Sending rules:** maintain an **Always allow** list (`alice@example.com`, `@company.com`; press `m` to add yourself) and a **Never allow** denylist. For **Everyone else**, choose `deny`, `draft` (saves the message to Drafts for you to review instead of sending), or `allow`.
-- **Folders:** hide specific folders (`Banking`, `[Gmail]/Spam`, `Private/*`) from listing, reading, searching, moving, and deleting, or restrict the agent to an explicit list. Press `f` inside either list to pick directly from your live IMAP folders.
-- **Attachments & deletes:** toggle attachment downloads off, keep permanent delete off (deletes go to Trash by default), and cap sends/hour, recipients/message, deletes/hour, and reads/minute.
-
-Message bodies and text attachments are stripped of control/ANSI sequences and wrapped in randomized untrusted-data boundaries before being returned to an agent. Every allowed and denied call is appended to `~/.config/maze/audit.jsonl` as a SHA-256 hash chain (metadata only, never secrets or bodies). Press `l` in `maze` or run `maze audit` to inspect and verify the log.
 
 ## CLI
 
