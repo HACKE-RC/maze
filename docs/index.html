@@ -106,11 +106,6 @@
   ul { padding-left: 20px; margin: 0 0 16px; }
   li { margin-bottom: 6px; }
 
-  table { width: 100%; border-collapse: collapse; margin: 6px 0 18px; font-size: 15.5px; }
-  td { padding: 7px 0; border-bottom: 1px solid #e6e3dc; vertical-align: top; }
-  td:first-child { width: 46%; padding-right: 16px; }
-  td:last-child { color: #4a4a46; }
-
   footer {
     margin-top: 72px;
     padding-top: 16px;
@@ -158,15 +153,7 @@
 <h2>Adding accounts</h2>
 <p>Run <code>maze</code>. The first time, it asks for a passphrase and creates an encrypted vault at <code>~/.config/maze/vault.enc</code>. Press <code>a</code> to add a mailbox. Each provider gets its own instructions and a link to the page where you create the password.</p>
 
-<table>
-  <tr><td>Gmail / Google Workspace</td><td>app password</td></tr>
-  <tr><td>Outlook / Microsoft 365</td><td>browser sign-in with a code</td></tr>
-  <tr><td>iCloud Mail</td><td>app-specific password</td></tr>
-  <tr><td>Fastmail</td><td>app password</td></tr>
-  <tr><td>Yahoo Mail</td><td>app password</td></tr>
-  <tr><td>Proton Mail</td><td>Bridge password, Bridge running locally</td></tr>
-  <tr><td>Anything else</td><td>your own IMAP and SMTP settings</td></tr>
-</table>
+<p>Gmail, iCloud, Fastmail and Yahoo all want an app password, which you make in your account's security settings. Proton goes through Proton Mail Bridge running on the same machine, using the password Bridge shows you. Outlook and Microsoft 365 don't use a password at all; you sign in through the browser instead (more on that below). Anything else works if you know its IMAP and SMTP settings.</p>
 
 <p>maze signs in before it saves, so a typo in a password shows up straight away instead of later in your agent.</p>
 
