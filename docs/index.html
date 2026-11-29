@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>maze</title>
-<meta name="description" content="Let AI agents use your email. All your accounts behind one MCP server on your own machine, with per-account limits on what an agent can read and send.">
+<title>maze: a unified MCP server for every email provider</title>
+<meta name="description" content="A unified MCP server for every email provider. All your accounts behind one MCP server on your own machine, with per-account limits on what an agent can read and send.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -42,6 +42,7 @@
   }
   .bar nav a { margin-left: 18px; color: #555; text-decoration: none; }
   .bar nav a:hover { color: #1d1d1b; text-decoration: underline; }
+  .bar .tagline { color: #6b6b66; margin-left: 12px; }
 
   h1 {
     font-size: 30px;
@@ -118,6 +119,7 @@
     body { font-size: 16px; }
     h1 { font-size: 25px; margin-top: 44px; }
     .bar nav a { margin-left: 12px; }
+    .bar .tagline { display: none; }
     figure { overflow-x: auto; }
     figure img { min-width: 620px; }
   }
@@ -127,7 +129,7 @@
 <div class="page">
 
 <div class="bar">
-  <a class="name" href="./">maze</a>
+  <div><a class="name" href="./">maze</a><span class="tagline">A unified MCP server for every email provider.</span></div>
   <nav>
     <a href="#install">Install</a>
     <a href="https://github.com/HACKE-RC/maze">GitHub</a>
