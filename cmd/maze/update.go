@@ -1,6 +1,7 @@
 package main
 
 import (
+	"cmp"
 	"context"
 	"errors"
 	"flag"
@@ -9,6 +10,7 @@ import (
 	"os/exec"
 	"os/signal"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"syscall"
 
@@ -32,6 +34,12 @@ func runUpdate(args []string) error {
 	}
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
+
+	if out, err := exec.CommandContext(ctx, goBin, "env", "GOVERSION").Output(); err == nil {
+		if v := strings.TrimSpace(string(out)); !toolchainAware(v) {
+			return fmt.Errorf("maze update needs Go 1.21 or newer, which fetches the Go release maze is built with by itself, but %s is %s: install a newer Go (https://go.dev/dl/), or run the install script, which downloads Go for the install", goBin, cmp.Or(v, "older than Go 1.16"))
+		}
+	}
 
 	latest, err := latestRelease(ctx, goBin)
 	if err != nil {
@@ -87,4 +95,25 @@ func latestRelease(ctx context.Context, goBin string) (version.Release, error) {
 		return version.Release{}, fmt.Errorf("the latest version of %s is %q, which is not a release", version.Module, strings.TrimSpace(string(out)))
 	}
 	return latest, nil
+}
+
+// toolchainAware reports whether the go command of this version (go env GOVERSION) can build
+// maze: Go 1.21 brought the three-part go line in go.mod and fetching the release it names.
+func toolchainAware(goVersion string) bool {
+	switch {
+	case goVersion == "":
+		return false // Go before 1.16 does not know GOVERSION
+	case strings.HasPrefix(goVersion, "devel"):
+		return true
+	}
+	major, rest, _ := strings.Cut(strings.TrimPrefix(goVersion, "go"), ".")
+	if end := strings.IndexFunc(rest, func(r rune) bool { return r < '0' || r > '9' }); end >= 0 {
+		rest = rest[:end]
+	}
+	maj, err1 := strconv.Atoi(major)
+	minor, err2 := strconv.Atoi(rest)
+	if err1 != nil || err2 != nil {
+		return true // a format we do not know: go install reports what is wrong, if anything
+	}
+	return maj > 1 || minor >= 21
 }

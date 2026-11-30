@@ -11,12 +11,12 @@ Follow these steps to install `maze`, wire it into the user's MCP client, and ve
 
 Check if `maze` is already on `PATH` (`command -v maze`). If not:
 
-1. Verify `go` is installed (`go version`). If missing, ask the user whether to install Go (1.27+, or 1.21+ with `GOTOOLCHAIN=auto`).
+1. Check `go version`. Go is optional: if it is missing or older than 1.21, the installer downloads the current Go release from go.dev for the install (about 70 MB, checked against its SHA-256, deleted afterwards). Tell the user before running it when that will happen.
 2. Run the installer:
    ```sh
    curl -fsSL https://raw.githubusercontent.com/HACKE-RC/maze/main/install.sh | sh
    ```
-   (Equivalent: `GOBIN="$HOME/.local/bin" GOTOOLCHAIN=auto go install github.com/HACKE-RC/maze/cmd/maze@latest`.)
+   (Equivalent with Go 1.21 or newer: `GOBIN="$HOME/.local/bin" GOTOOLCHAIN=auto go install github.com/HACKE-RC/maze/cmd/maze@latest`.)
 3. Confirm the binary path and version:
    ```sh
    BIN="$(command -v maze || echo "$HOME/.local/bin/maze")"

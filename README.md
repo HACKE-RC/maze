@@ -226,7 +226,7 @@ Omitting `account` in `search_messages` searches all enabled accounts and merges
 
 ## Prerequisites
 
-- Go 1.27+ to install (or Go 1.21+ with `GOTOOLCHAIN=auto`)
+- Go 1.21 or newer for `go install` and `maze update`; it fetches the Go release maze needs. The install script works without it: if Go is missing or older, it downloads the current Go release from go.dev for the install, checks its SHA-256, and deletes it afterwards.
 - An app password for Gmail, iCloud, Fastmail, or Yahoo
 - [Proton Mail Bridge](https://proton.me/mail/bridge) running locally for Proton Mail
 - An MCP client
@@ -242,7 +242,7 @@ curl -fsSL https://raw.githubusercontent.com/HACKE-RC/maze/main/install.sh | sh
 ### With Go
 
 ```bash
-go install github.com/HACKE-RC/maze/cmd/maze@latest
+GOTOOLCHAIN=auto go install github.com/HACKE-RC/maze/cmd/maze@latest
 ```
 
 ### With your agent
@@ -268,7 +268,7 @@ maze update          # build and install the newest release over this binary
 maze update --check  # only say whether there is one
 ```
 
-It runs the same `go install` as the install script, so it needs Go. maze never checks for updates on its own. A server that is already running keeps the old version until it restarts; `maze info` shows which version it is.
+It runs `go install` like the install script, so it needs Go 1.21 or newer; with an older Go, run the install script again instead. maze never checks for updates on its own. A server that is already running keeps the old version until it restarts; `maze info` shows which version it is.
 
 ## Good to know
 
