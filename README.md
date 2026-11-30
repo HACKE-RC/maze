@@ -57,6 +57,23 @@ Run `maze` and press `a`:
 - Proton Mail connects to a local Proton Mail Bridge instance.
 - Outlook / Microsoft 365 signs in through a browser device code. Reading goes over IMAP (`XOAUTH2`) and sending goes through Microsoft Graph (`Mail.Send`), since Microsoft disables SMTP AUTH on many new personal accounts. To use your own Entra app registration instead of the built-in public client ID, set `MAZE_MS_CLIENT_ID` and `MAZE_MS_TENANT`.
 - Anything else uses custom IMAP/SMTP hosts, ports, and TLS/STARTTLS.
+- Every password account also takes a login name, an SMTP server, and an optional SMTP username and password, with the same meaning as under [Editing accounts](#editing-accounts). Fill these in to send through another server, such as Cloudflare Email Service, from the start.
+
+### Editing accounts
+
+Press `e` on an account in `maze` to change its name, address, password, login name, or outgoing server. Password fields are masked and start empty; leaving one empty keeps the stored password. Outlook / Microsoft 365 accounts sign in through Microsoft, so only their name is edited here.
+
+The **Email address** is the address mail is sent from, and the **Login name** is what maze signs in to the mail servers with. They can differ, for example `you@yourdomain.com` as the sender and `you@gmail.com` as the login.
+
+Any password account, Gmail included, can send through a different SMTP server than its provider's. Set **SMTP server**, **SMTP port**, and **SMTP security**, and if that server has its own login, **SMTP username** and **SMTP password**. If they're left empty, sending uses the account's login name and password. Reading mail always uses the login name and password. The sending server must be allowed to send for the sender address's domain (SPF/DKIM), or recipients may reject the mail.
+
+In the edit screen:
+
+- `ctrl+t` checks the sign-in with what's on the form, without saving.
+- `enter` saves. If you changed the address, a password, a login, or a server, it checks the sign-in first and saves nothing if that fails.
+- `ctrl+x` removes a separate SMTP password, so sending uses the account password again.
+
+For example, to send through [Cloudflare Email Service](https://developers.cloudflare.com/email-service/api/send-emails/smtp/): SMTP server `smtp.mx.cloudflare.net`, port `465`, security `tls`, SMTP username `api_token`, and as SMTP password a Cloudflare API token with the **Email Sending: Edit** permission. The sender's domain must be onboarded for Email Sending.
 
 ### Permissions and safety
 

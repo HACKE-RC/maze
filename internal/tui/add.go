@@ -18,14 +18,21 @@ import (
 	"github.com/HACKE-RC/maze/internal/vault"
 )
 
-// Credential fields of the connect screen. The login name and servers are asked only for
-// providers whose preset is a starting point (AskServers).
+// Credential fields of the connect screen. A provider the user signs in to in the browser has
+// only the address and name. The others also have a login name, the servers, and an outgoing
+// login; the IMAP server is shown only where the preset is a starting point (AskServers).
 const (
 	addPassword = iota
 	addEmail
 	addName
 	addLogin
-	addServers // first of six, see serverFields
+	addServers // first of six, see serverFields: IMAP, then SMTP
+)
+
+// Outgoing login fields, after the servers. Empty, they fall back to the login name and password.
+const (
+	addSMTPUser = addServers + 6 + iota
+	addSMTPPassword
 )
 
 // Permission fields of the connect screen, below the credentials.
@@ -59,11 +66,16 @@ func (m *addModel) access() vault.PermissionMode {
 	return vault.PermissionMode(m.perm[permMode].option())
 }
 
-// visible lists the fields on screen: the credentials, then what agents may do. The rules for
-// recipients matter only when agents may send.
+// visible lists the fields on screen: the credentials, then what agents may do. A preset's
+// fixed IMAP server stays off screen, and the rules for recipients matter only when agents
+// may send.
 func (m *addModel) visible() []*field {
+	p := m.preset()
 	v := make([]*field, 0, len(m.fields)+len(m.perm))
 	for i := range m.fields {
+		if !p.OAuth && !p.AskServers && i >= addServers && i < addServers+3 {
+			continue
+		}
 		v = append(v, &m.fields[i])
 	}
 	v = append(v, &m.perm[permMode])
@@ -101,10 +113,14 @@ func (m *addModel) start() tea.Cmd {
 		textField("Email address", "", "you@example.com", false),
 		textField("Name", "", "optional, e.g. Work", false),
 	)
-	if p.AskServers {
+	if !p.OAuth {
 		servers := serverFields(p.IMAP, p.SMTP)
 		m.fields = append(m.fields, textField("Login name", "", "if not the email address", false))
 		m.fields = append(m.fields, servers[:]...)
+		m.fields = append(m.fields,
+			textField("SMTP username", "", "same as incoming login", false),
+			textField("SMTP password", "", smtpPasswordPlaceholder(false, false), true),
+		)
 	}
 
 	policy := vault.DefaultAccountPolicy()
@@ -168,13 +184,18 @@ func (m *addModel) account() (vault.Account, error) {
 		acc.OAuth = vault.MicrosoftApp()
 		return acc, nil
 	}
+	acc.Username = m.field(addLogin).text() // empty means "same as the email address"
+	var err error
 	if p.AskServers {
-		acc.Username = m.field(addLogin).text() // empty means "same as the email address"
-		var err error
-		if acc.IMAP, acc.SMTP, err = endpoints(m.fields[addServers : addServers+6]); err != nil {
+		if acc.IMAP, err = readEndpoint(m.fields[addServers : addServers+3]); err != nil {
 			return acc, err
 		}
 	}
+	if acc.SMTP, err = readEndpoint(m.fields[addServers+3 : addServers+6]); err != nil {
+		return acc, err
+	}
+	acc.SMTPUsername = m.field(addSMTPUser).text() // empty means "same as the login name"
+	acc.SMTPPassword = cleanSMTPPassword(p, acc, m.field(addSMTPPassword).input.Value())
 	return acc, acc.Validate()
 }
 
@@ -216,23 +237,17 @@ func serverFields(imap, smtp vault.ServerEndpoint) [6]field {
 	}
 }
 
-// endpoints reads the servers back from fields built by serverFields.
-func endpoints(f []field) (imap, smtp vault.ServerEndpoint, err error) {
-	read := func(host, port, security *field) (vault.ServerEndpoint, error) {
-		if host.text() == "" {
-			return vault.ServerEndpoint{}, fmt.Errorf("Enter the %s.", host.label)
-		}
-		n, err := strconv.Atoi(port.text())
-		if err != nil || n < 1 || n > 65535 {
-			return vault.ServerEndpoint{}, fmt.Errorf("%s must be a number from 1 to 65535.", port.label)
-		}
-		return vault.ServerEndpoint{Host: host.text(), Port: n, TLSMode: vault.TLSMode(security.option())}, nil
+// readEndpoint reads a host/port/TLS triple built by serverFields.
+func readEndpoint(f []field) (vault.ServerEndpoint, error) {
+	host, port, security := &f[0], &f[1], &f[2]
+	if host.text() == "" {
+		return vault.ServerEndpoint{}, fmt.Errorf("Enter the %s.", host.label)
 	}
-	if imap, err = read(&f[0], &f[1], &f[2]); err != nil {
-		return imap, smtp, err
+	n, err := strconv.Atoi(port.text())
+	if err != nil || n < 1 || n > 65535 {
+		return vault.ServerEndpoint{}, fmt.Errorf("%s must be a number from 1 to 65535.", port.label)
 	}
-	smtp, err = read(&f[3], &f[4], &f[5])
-	return imap, smtp, err
+	return vault.ServerEndpoint{Host: host.text(), Port: n, TLSMode: vault.TLSMode(security.option())}, nil
 }
 
 func (a *App) updateProvider(msg tea.Msg) tea.Cmd {
@@ -258,7 +273,7 @@ func (a *App) updateConnect(msg tea.Msg) tea.Cmd {
 	if km, ok := msg.(tea.KeyPressMsg); ok {
 		switch {
 		case key.Matches(km, keys.Back):
-			m.fields = nil // drops the typed password
+			m.fields = nil // drops the typed passwords
 			a.gotoScreen(screenProvider)
 			return nil
 		case key.Matches(km, keys.Copy):
@@ -335,7 +350,7 @@ func (a *App) addAccount(acc vault.Account, preset vault.ProviderPreset) tea.Cmd
 				prompt: problem.Error() + "\nKeep the mailbox for reading and drafts, without sending?",
 				yes: func(a *App) tea.Cmd {
 					return a.run("Saving…", func() doneMsg {
-						return saveNewAccount(store, acc, first, " Sending does not work yet: t checks it again.")
+						return saveNewAccount(store, acc, first, " Sending does not work yet: e changes the SMTP settings, t checks again.")
 					})
 				},
 			}
@@ -411,6 +426,12 @@ func signInError(p vault.ProviderPreset, acc vault.Account, res mail.ConnectionT
 	case res.IMAPRejected:
 		return fmt.Errorf("%s%s\nServer reply: %s", rejected, details, res.IMAPError)
 	case res.SMTPRejected:
+		if acc.HasCustomSMTPCredentials() {
+			return fmt.Errorf("Reading mail works, but the sending server (%s) refused the SMTP credentials.\nServer reply: %s", acc.SMTP.Host, res.SMTPError)
+		}
+		if acc.SMTP.Host != p.SMTP.Host {
+			return fmt.Errorf("Reading mail works, but the sending server %s refused the login name and password used for reading. If it has a login of its own, enter it as SMTP username and SMTP password.\nServer reply: %s", acc.SMTP.Host, res.SMTPError)
+		}
 		return fmt.Errorf("Reading mail works, but the sending server refused the same sign-in. %s%s\nServer reply: %s", p.RejectedHelp, details, res.SMTPError)
 	case !res.IMAPOK:
 		return fmt.Errorf("Could not connect to %s:%d (%s). Check the server name, port and security.\n%s",

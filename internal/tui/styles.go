@@ -149,6 +149,7 @@ type keyMap struct {
 	Settings, Quit, Save, Copy     key.Binding
 	AddSelf, FetchFolders, Yes, No key.Binding
 	CopyCode, Reauth, AllowSend    key.Binding
+	TestEdit, ClearSMTP            key.Binding
 }
 
 var keys = keyMap{
@@ -180,6 +181,8 @@ var keys = keyMap{
 	CopyCode:     key.NewBinding(key.WithKeys("c"), key.WithHelp("c", "copy code")),
 	Reauth:       key.NewBinding(key.WithKeys("ctrl+r"), key.WithHelp("ctrl+r", "sign in again")),
 	AllowSend:    key.NewBinding(key.WithKeys("ctrl+t"), key.WithHelp("ctrl+t", "allow sending")),
+	TestEdit:     key.NewBinding(key.WithKeys("ctrl+t"), key.WithHelp("ctrl+t", "test")),
+	ClearSMTP:    key.NewBinding(key.WithKeys("ctrl+x"), key.WithHelp("ctrl+x", "clear smtp pass")),
 	Yes:          key.NewBinding(key.WithKeys("y"), key.WithHelp("y", "yes")),
 	No:           key.NewBinding(key.WithKeys("n", "esc"), key.WithHelp("n", "no")),
 }

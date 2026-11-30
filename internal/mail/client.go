@@ -155,10 +155,11 @@ func dialSMTP(ctx context.Context, acc vault.Account) (*smtp.Client, error) {
 	c.CommandTimeout = defaultOpTimeout
 	c.SubmissionTimeout = 2 * defaultOpTimeout
 
-	auth := sasl.NewPlainClient("", acc.Username, acc.Password)
+	user, pass := acc.EffectiveSMTPUsername(), acc.EffectiveSMTPPassword()
+	auth := sasl.NewPlainClient("", user, pass)
 	if err := c.Auth(auth); err != nil {
 		// Fallback to SASL LOGIN for providers that advertise LOGIN only.
-		loginAuth := sasl.NewLoginClient(acc.Username, acc.Password)
+		loginAuth := sasl.NewLoginClient(user, pass)
 		if loginErr := c.Auth(loginAuth); loginErr != nil {
 			_ = c.Close()
 			return nil, fmt.Errorf("%w by %s: %v", ErrSignInRejected, acc.SMTP.Host, err)

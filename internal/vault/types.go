@@ -190,6 +190,10 @@ type Account struct {
 	Email    string `json:"email"`
 	Username string `json:"username"`
 	Password string `json:"password"`
+	// SMTPUsername and SMTPPassword optionally override Username and Password for outgoing SMTP.
+	// When empty, SMTP falls back to Username and Password.
+	SMTPUsername string `json:"smtp_username,omitempty"`
+	SMTPPassword string `json:"smtp_password,omitempty"`
 	// OAuth replaces Password for providers that only accept OAuth2, see UsesOAuth.
 	OAuth OAuthCredentials `json:"oauth,omitzero"`
 	// Send is a second sign-in, for sending: a Microsoft mailbox sends through Microsoft Graph,
@@ -317,6 +321,7 @@ func (a *Account) Validate() error {
 	a.Label = strings.TrimSpace(a.Label)
 	a.Email = strings.TrimSpace(a.Email)
 	a.Username = strings.TrimSpace(a.Username)
+	a.SMTPUsername = strings.TrimSpace(a.SMTPUsername)
 	a.IMAP.Host = strings.TrimSpace(a.IMAP.Host)
 	a.SMTP.Host = strings.TrimSpace(a.SMTP.Host)
 
@@ -427,4 +432,30 @@ func (a Account) UsesOAuth() bool {
 // with a password, and with OAuth once the user has given the access to send.
 func (a Account) SendAllowed() bool {
 	return !a.UsesOAuth() || a.Send.RefreshToken != ""
+}
+
+// EffectiveSMTPUsername returns the username used to authenticate to SMTP, falling back to
+// the account's main Username (or Email if Username is empty).
+func (a Account) EffectiveSMTPUsername() string {
+	if u := strings.TrimSpace(a.SMTPUsername); u != "" {
+		return u
+	}
+	if u := strings.TrimSpace(a.Username); u != "" {
+		return u
+	}
+	return strings.TrimSpace(a.Email)
+}
+
+// EffectiveSMTPPassword returns the password used to authenticate to SMTP, falling back to
+// the account's main Password.
+func (a Account) EffectiveSMTPPassword() string {
+	if a.SMTPPassword != "" {
+		return a.SMTPPassword
+	}
+	return a.Password
+}
+
+// HasCustomSMTPCredentials reports whether separate outgoing SMTP credentials are configured.
+func (a Account) HasCustomSMTPCredentials() bool {
+	return strings.TrimSpace(a.SMTPUsername) != "" || a.SMTPPassword != ""
 }

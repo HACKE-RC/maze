@@ -21,6 +21,8 @@ const (
 	eEmail
 	ePassword
 	eLogin
+	eSMTPUser
+	eSMTPPassword
 	eServers // first of six, see serverFields
 )
 
@@ -28,39 +30,56 @@ const editFields = eServers + 6
 
 // editModel edits an existing account's identity, credentials, and servers.
 type editModel struct {
-	preset vault.ProviderPreset
-	base   vault.Account // values the form does not edit: ID, folders, policy
-	fields [editFields]field
-	focus  int // index into visible()
+	preset        vault.ProviderPreset
+	base          vault.Account // values the form does not edit: ID, folders, policy
+	fields        [editFields]field
+	focus         int  // index into visible()
+	clearSMTPPass bool // user cleared the stored separate SMTP password
+}
+
+func smtpPasswordPlaceholder(hasStored, cleared bool) string {
+	switch {
+	case cleared:
+		return "cleared (will use incoming password)"
+	case hasStored:
+		return "unchanged (separate)"
+	default:
+		return "same as incoming password"
+	}
 }
 
 func newEdit(acc vault.Account) editModel {
 	preset := vault.PresetByID(acc.Provider)
-	login := ""
-	if acc.Username != acc.Email {
-		login = acc.Username
-	}
-
 	e := editModel{preset: preset, base: acc}
 	e.fields[eName] = textField("Name", acc.Label, "e.g. Work", false)
 	e.fields[eEmail] = textField("Email address", acc.Email, "you@example.com", false)
 	e.fields[ePassword] = textField(preset.PasswordLabel(), "", "unchanged", true)
-	e.fields[eLogin] = textField("Login name", login, "same as the email address", false)
+	e.fields[eLogin] = textField("Login name", acc.Username, "same as the email address", false)
+	e.fields[eSMTPUser] = textField("SMTP username", acc.SMTPUsername, "same as incoming login", false)
+	e.fields[eSMTPPassword] = textField("SMTP password", "", smtpPasswordPlaceholder(acc.SMTPPassword != "", false), true)
 	servers := serverFields(acc.IMAP, acc.SMTP)
 	copy(e.fields[eServers:], servers[:])
 	return e
 }
 
-// visible lists the fields on screen: servers only for providers without fixed ones, and only
-// the name for an account signed in through Microsoft, whose address is tied to that sign-in.
+// hasCustomSMTPPassword reports whether the edited account currently has a stored or typed
+// separate SMTP password that can be cleared back to the incoming password fallback.
+func (e *editModel) hasCustomSMTPPassword() bool {
+	return (e.base.SMTPPassword != "" && !e.clearSMTPPass) || e.fields[eSMTPPassword].input.Value() != ""
+}
+
+// visible lists the fields on screen: outgoing SMTP server and credentials are editable on all
+// password accounts (including fixed-IMAP presets like Gmail), IMAP servers only for AskServers
+// presets, and only the name for Microsoft OAuth accounts.
 func (e *editModel) visible() []int {
 	if e.base.UsesOAuth() {
 		return []int{eName}
 	}
-	v := []int{eName, eEmail, ePassword}
+	v := []int{eName, eEmail, ePassword, eLogin}
 	if e.preset.AskServers {
-		v = append(v, eLogin, eServers, eServers+1, eServers+2, eServers+3, eServers+4, eServers+5)
+		v = append(v, eServers, eServers+1, eServers+2)
 	}
+	v = append(v, eServers+3, eServers+4, eServers+5, eSMTPUser, eSMTPPassword)
 	return v
 }
 
@@ -68,6 +87,13 @@ func (e *editModel) focusCmd() tea.Cmd {
 	vis := e.visible()
 	e.focus = max(0, min(e.focus, len(vis)-1))
 	return focusField(e.fields[:], vis[e.focus])
+}
+
+func cleanSMTPPassword(p vault.ProviderPreset, acc vault.Account, typed string) string {
+	if p.GroupedPassword && acc.SMTP.Host == p.SMTP.Host {
+		return cleanPassword(p, typed)
+	}
+	return strings.TrimSpace(typed)
 }
 
 // account builds the validated account from the form.
@@ -81,16 +107,33 @@ func (e *editModel) account() (vault.Account, error) {
 	if password := cleanPassword(e.preset, e.fields[ePassword].input.Value()); password != "" {
 		acc.Password = password
 	}
-	if e.preset.AskServers {
-		acc.Username = e.fields[eLogin].text() // empty means "same as the email address"
+	if !e.base.UsesOAuth() {
+		acc.Username = e.fields[eLogin].text() // empty falls back to Email in Validate
 		var err error
-		if acc.IMAP, acc.SMTP, err = endpoints(e.fields[eServers : eServers+6]); err != nil {
+		if e.preset.AskServers {
+			if acc.IMAP, err = readEndpoint(e.fields[eServers : eServers+3]); err != nil {
+				return acc, err
+			}
+		}
+		if acc.SMTP, err = readEndpoint(e.fields[eServers+3 : eServers+6]); err != nil {
 			return acc, err
 		}
-	} else if acc.Username == e.base.Email {
-		acc.Username = "" // follows the address
+		acc.SMTPUsername = e.fields[eSMTPUser].text() // empty means "same as incoming login"
+		if smtpPass := cleanSMTPPassword(e.preset, acc, e.fields[eSMTPPassword].input.Value()); smtpPass != "" {
+			acc.SMTPPassword = smtpPass
+		} else if e.clearSMTPPass {
+			acc.SMTPPassword = ""
+		}
 	}
 	return acc, acc.Validate()
+}
+
+func (e *editModel) clearSMTPPassword() {
+	e.fields[eSMTPPassword].input.SetValue("")
+	if e.base.SMTPPassword != "" {
+		e.clearSMTPPass = true
+	}
+	e.fields[eSMTPPassword].input.Placeholder = smtpPasswordPlaceholder(e.base.SMTPPassword != "", e.clearSMTPPass)
 }
 
 func (a *App) updateEdit(msg tea.Msg) tea.Cmd {
@@ -103,7 +146,7 @@ func (a *App) updateEdit(msg tea.Msg) tea.Cmd {
 	if km, ok := msg.(tea.KeyPressMsg); ok {
 		switch {
 		case key.Matches(km, keys.Back):
-			a.edit = editModel{} // drops a typed password
+			a.edit = editModel{} // drops typed passwords
 			a.gotoScreen(screenAccounts)
 			return nil
 		case key.Matches(km, keys.SaveEnter):
@@ -114,6 +157,12 @@ func (a *App) updateEdit(msg tea.Msg) tea.Cmd {
 			return a.reauth()
 		case e.base.UsesOAuth() && key.Matches(km, keys.AllowSend):
 			return a.allowSending(e.base)
+		case !e.base.UsesOAuth() && key.Matches(km, keys.TestEdit):
+			return a.testEdit()
+		case !e.base.UsesOAuth() && e.hasCustomSMTPPassword() && key.Matches(km, keys.ClearSMTP):
+			e.clearSMTPPassword()
+			a.status, a.statusErr = "SMTP password cleared (save to fall back to incoming password).", false
+			return nil
 		case key.Matches(km, keys.Next):
 			return move(1)
 		case key.Matches(km, keys.Prev):
@@ -121,11 +170,38 @@ func (a *App) updateEdit(msg tea.Msg) tea.Cmd {
 		}
 	}
 	vis := e.visible()
-	return e.fields[vis[e.focus]].update(msg)
+	idx := vis[e.focus]
+	cmd := e.fields[idx].update(msg)
+	if idx == eSMTPPassword && e.clearSMTPPass && e.fields[eSMTPPassword].input.Value() != "" {
+		e.clearSMTPPass = false
+		e.fields[eSMTPPassword].input.Placeholder = smtpPasswordPlaceholder(e.base.SMTPPassword != "", false)
+	}
+	return cmd
 }
 
-// saveEdit stores the changes. A changed address, password, login or server is signed in with
-// first, and nothing is saved when that fails.
+// testEdit verifies the form's current credentials (including unsaved SMTP credentials) without saving.
+func (a *App) testEdit() tea.Cmd {
+	acc, err := a.edit.account()
+	if err != nil {
+		a.setError(err)
+		return nil
+	}
+	preset := a.edit.preset
+	return a.run("Testing "+acc.Email+"…", func() doneMsg {
+		res := mail.TestConnection(context.Background(), acc)
+		if !res.OK() {
+			return doneMsg{err: signInError(preset, acc, res)}
+		}
+		status := "✓ IMAP and SMTP sign-in works (not saved yet)."
+		if acc.HasCustomSMTPCredentials() {
+			status = "✓ IMAP and separate SMTP sign-in works (not saved yet)."
+		}
+		return doneMsg{status: status}
+	})
+}
+
+// saveEdit stores the changes. A changed address, password, login, SMTP credential, or server is
+// signed in with first, and nothing is saved when that fails.
 func (a *App) saveEdit() tea.Cmd {
 	acc, err := a.edit.account()
 	if err != nil {
@@ -134,6 +210,7 @@ func (a *App) saveEdit() tea.Cmd {
 	}
 	base := a.edit.base
 	signIn := acc.Email != base.Email || acc.Password != base.Password || acc.Username != base.Username ||
+		acc.SMTPUsername != base.SMTPUsername || acc.SMTPPassword != base.SMTPPassword ||
 		acc.IMAP != base.IMAP || acc.SMTP != base.SMTP
 	preset, store := a.edit.preset, a.store
 	label := "Saving…"
@@ -233,9 +310,12 @@ func (a *App) viewEdit(width int) page {
 		}
 		b.WriteString(fit(e.fields[idx].render(i == e.focus), width) + "\n")
 	}
-	hints := bindings{keys.Next, keys.SaveEnter}
+	hints := bindings{keys.Next, keys.TestEdit, keys.SaveEnter}
 	if e.fields[vis[e.focus]].options != nil {
-		hints = bindings{keys.Left, keys.Next, keys.SaveEnter}
+		hints = bindings{keys.Left, keys.Next, keys.TestEdit, keys.SaveEnter}
+	}
+	if !e.base.UsesOAuth() && e.hasCustomSMTPPassword() {
+		hints = append(hints, keys.ClearSMTP)
 	}
 	switch {
 	case e.base.UsesOAuth():
