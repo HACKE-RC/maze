@@ -204,7 +204,7 @@ systemctl --user enable --now maze
 loginctl enable-linger "$USER"   # start at boot and keep running after you log out
 ```
 
-`maze info` prints the running server's URL, address, pid and version. `systemctl --user status maze` shows whether the service is up, and `journalctl --user -u maze -f` follows its log. Clients connect to `http://127.0.0.1:8787/mcp` with the header `Authorization: Bearer <token>`. The token is under Settings in `maze` and stays the same across restarts until you issue a new one.
+`maze info` prints the running server's URL, address, pid and version. `systemctl --user status maze` shows whether the service is up, and `journalctl --user -u maze -f` follows its log. Clients connect to `http://127.0.0.1:8787/mcp` with the header `Authorization: Bearer <token>`. To see the token, run `maze`, press `s`, and press `enter` on **HTTP token**: it appears on the `Authorization: Bearer` line under **Connect an agent**. It stays the same across restarts until you issue a new one with **New HTTP token**.
 
 ### Agent skill
 

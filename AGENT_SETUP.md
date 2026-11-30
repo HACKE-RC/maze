@@ -61,7 +61,7 @@ Ask or detect which MCP client the user runs, then register stdio mode (recommen
   }
   ```
 
-Only use Streamable HTTP (`"$BIN" serve --http`) if the user specifically needs a persistent local HTTP endpoint (`http://127.0.0.1:8787/mcp` with bearer token from `maze` → `s`).
+Only use Streamable HTTP (`"$BIN" serve --http`) if the user specifically needs a persistent local HTTP endpoint (`http://127.0.0.1:8787/mcp` with a bearer token the user sees in `maze`: press `s`, then `enter` on **HTTP token**).
 
 ## 4. Install the agent skill
 
